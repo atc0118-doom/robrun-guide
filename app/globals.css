@@ -1,0 +1,741 @@
+/* ROB RUN 攻略ツール — 夜の安モーテル。ネオン看板、ヤニ色の壁紙、部屋の鍵札 */
+:root {
+  --bg: #0f0a0d;
+  --panel: #1c1418;
+  --panel2: #261a1f;
+  --line: #3b2a30;
+  --text: #f1e6d8;
+  --muted: #a8968c;
+  --pink: #ff3d8b;
+  --teal: #3ff2d7;
+  --sodium: #ffb547;
+  --cash: #7dff9a;
+  --danger: #ff4040;
+  --cop: #3d7bff;
+  --key: #c98a3a;
+  --paper: #efe3c6;
+  --ink: #1d1512;
+  --display: var(--f-sign, "Bebas Neue"), Impact, "Arial Narrow Bold", sans-serif;
+  --script: var(--f-script, "Yellowtail"), "Brush Script MT", cursive;
+  --mono: var(--f-type, "Special Elite"), "Courier New", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body {
+  background-color: var(--bg);
+  /* 色あせたダイヤ柄の壁紙 ＋ 天井灯の黄ばみ ＋ 四隅の暗がり */
+  background-image: radial-gradient(ellipse at 50% -10%, rgba(255, 181, 71, 0.16), transparent 55%),
+    radial-gradient(ellipse at 50% 120%, rgba(255, 61, 139, 0.1), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><path d='M18 2 L34 18 L18 34 L2 18 Z' fill='none' stroke='%23ffd9a0' stroke-opacity='0.045' stroke-width='1.5'/><circle cx='18' cy='18' r='2' fill='%23ffd9a0' fill-opacity='0.05'/></svg>");
+  background-attachment: fixed;
+}
+
+body::after {
+  /* 煙ったような周辺減光 */
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  z-index: 20;
+}
+
+a {
+  color: var(--teal);
+}
+
+/* ---------- 看板（ヘッダー） ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, #08050a 0%, rgba(15, 10, 13, 0.97) 100%);
+}
+
+.brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px 6px;
+}
+
+.neon {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: #ff7fb4;
+  text-shadow: 0 0 1px #fff, 0 0 4px #ffc2dc, 0 0 10px var(--pink), 0 0 22px var(--pink), 0 0 44px rgba(255, 61, 139, 0.8),
+    0 0 70px rgba(255, 61, 139, 0.45);
+}
+
+.flick {
+  animation: flicker 6s infinite;
+}
+
+.script {
+  font-family: var(--script);
+  color: var(--sodium);
+  font-size: 18px;
+  line-height: 1;
+  margin: 2px 0 0 4px;
+  text-shadow: 0 0 6px rgba(255, 181, 71, 0.7);
+  transform: rotate(-4deg);
+}
+
+.vacancy {
+  text-align: center;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: #d9fff9;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  padding: 5px 8px 4px;
+  box-shadow: 0 0 10px rgba(63, 242, 215, 0.5), inset 0 0 8px rgba(63, 242, 215, 0.3);
+  text-shadow: 0 0 6px var(--teal), 0 0 14px var(--teal);
+}
+
+.vacancy .no {
+  color: #ffd0d0;
+  text-shadow: 0 0 6px var(--danger), 0 0 14px var(--danger);
+  animation: flicker 4.5s infinite 1s;
+}
+
+.vacancy small {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-shadow: none;
+  margin-top: 3px;
+}
+
+@keyframes flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22%,
+  55% {
+    opacity: 0.15;
+  }
+}
+
+/* 看板のまわりの電球 */
+.bulbs {
+  height: 10px;
+  background: radial-gradient(circle, #fff3c4 0 2px, var(--sodium) 2.5px, rgba(255, 181, 71, 0.25) 4px, transparent 5px) 0 50% / 16px 10px repeat-x,
+    #140c0f;
+  border-top: 1px solid #2a1a20;
+  border-bottom: 1px solid #2a1a20;
+  animation: chase 1.2s steps(2) infinite;
+}
+
+@keyframes chase {
+  to {
+    background-position: 8px 50%, 0 0;
+  }
+}
+
+.nav {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav a {
+  flex: 1;
+  text-align: center;
+  padding: 7px 6px 6px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  line-height: 1.1;
+}
+
+.nav a small {
+  display: block;
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.nav a em {
+  font-style: normal;
+  font-size: 10px;
+}
+
+.nav a.active {
+  color: #ffe1ee;
+  border-bottom-color: var(--pink);
+  box-shadow: 0 6px 12px -8px var(--pink);
+}
+
+.nav a.active small {
+  text-shadow: 0 0 8px var(--pink);
+}
+
+/* ---------- レイアウト ---------- */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 16px 16px;
+}
+
+.footer {
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+h1 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  margin: 0 0 2px;
+  color: #ffe9c8;
+  text-shadow: 0 0 4px rgba(255, 181, 71, 0.9), 0 0 16px rgba(255, 181, 71, 0.5);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+h1 + .sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2px 0 16px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+/* 部屋のドア風カード */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 14px 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 220, 170, 0.05);
+}
+
+/* 鍵札（キーホルダー）風のラベル */
+.tag {
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: linear-gradient(180deg, #e9b46a, var(--key));
+  padding: 2px 10px 2px 22px;
+  border-radius: 10px 3px 3px 10px;
+  transform: rotate(-2deg);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.tag.y {
+  background: linear-gradient(180deg, #ff86b6, var(--pink));
+  color: #fff;
+}
+
+.tag.r {
+  background: linear-gradient(180deg, #ff7a7a, var(--danger));
+  color: #fff;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.big {
+  font-family: var(--display);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cash {
+  color: var(--cash);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.big.cash {
+  font-family: var(--display);
+  color: #d8ffe0;
+  text-shadow: 0 0 6px var(--cash), 0 0 18px rgba(125, 255, 154, 0.45);
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.ok {
+  color: var(--cash);
+}
+
+.accent {
+  color: var(--sodium);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ---------- フォーム ---------- */
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: #0b0709;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+input[type="number"] {
+  font-family: var(--mono);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 1px solid var(--teal);
+  box-shadow: 0 0 10px rgba(63, 242, 215, 0.35);
+}
+
+textarea {
+  min-height: 60px;
+}
+
+/* ネオン管のボタン */
+button {
+  background: rgba(255, 61, 139, 0.08);
+  color: #ffe1ee;
+  border: 2px solid var(--pink);
+  border-radius: 6px;
+  padding: 7px 18px 5px;
+  font-family: var(--display), system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-shadow: 0 0 6px var(--pink);
+  box-shadow: 0 0 10px rgba(255, 61, 139, 0.45), inset 0 0 10px rgba(255, 61, 139, 0.25);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 6px 12px;
+}
+
+button.small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+button:disabled {
+  opacity: 0.4;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tabs button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 6px 10px;
+}
+
+.tabs button.on {
+  color: #d9fff9;
+  border-color: var(--teal);
+  box-shadow: 0 0 8px rgba(63, 242, 215, 0.4), inset 0 0 8px rgba(63, 242, 215, 0.2);
+}
+
+/* ---------- タイマー ---------- */
+.raid {
+  text-align: center;
+  padding-top: 22px;
+}
+
+.raid .label {
+  font-family: var(--display);
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.raid .big {
+  font-size: 64px;
+  color: #ffe1ee;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--pink), 0 0 28px rgba(255, 61, 139, 0.6);
+}
+
+.raid.soon .big {
+  color: #ffd6d6;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--danger), 0 0 28px var(--danger);
+  animation: flicker 2.5s infinite;
+}
+
+.siren {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 4px;
+  animation: siren 0.8s linear infinite;
+}
+
+@keyframes siren {
+  0%,
+  49% {
+    box-shadow: inset 8px 0 28px -6px var(--danger);
+  }
+  50%,
+  100% {
+    box-shadow: inset -8px 0 28px -6px var(--cop);
+  }
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.days div {
+  font-family: var(--display);
+  font-size: 18px;
+  text-align: center;
+  padding: 5px 0 3px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.days div small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.days div.past {
+  background: #160f12;
+  color: #4f3f44;
+}
+
+.days div.now {
+  color: #d9fff9;
+  border-color: var(--teal);
+  box-shadow: 0 0 10px rgba(63, 242, 215, 0.5), inset 0 0 8px rgba(63, 242, 215, 0.25);
+  text-shadow: 0 0 6px var(--teal);
+}
+
+.days div.last {
+  border-color: rgba(255, 64, 64, 0.6);
+  color: var(--danger);
+}
+
+.todo {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo li {
+  padding: 7px 0 7px 26px;
+  border-top: 1px dashed var(--line);
+  position: relative;
+}
+
+.todo li::before {
+  content: "☞";
+  position: absolute;
+  left: 4px;
+  color: var(--sodium);
+}
+
+/* ---------- 解放ルート ---------- */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+  cursor: pointer;
+  position: relative;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--pink);
+}
+
+.check .name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.check.done .name {
+  color: var(--muted);
+}
+
+/* 宿帳に押したゴム印 */
+.check .stamp {
+  flex: none;
+  transform: rotate(-9deg);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 64, 64, 0.85);
+  border: 2px solid rgba(255, 64, 64, 0.75);
+  border-radius: 3px;
+  padding: 0 6px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.price {
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  text-align: right;
+  line-height: 1.35;
+}
+
+.price .r {
+  color: var(--muted);
+}
+
+.cleared {
+  position: absolute;
+  right: 10px;
+  top: -14px;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: #d9fff9;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  padding: 1px 8px 0;
+  transform: rotate(5deg);
+  text-shadow: 0 0 6px var(--teal);
+  box-shadow: 0 0 8px rgba(63, 242, 215, 0.4);
+  background: rgba(15, 10, 13, 0.8);
+}
+
+.bar {
+  height: 10px;
+  background: #0b0709;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar > div {
+  height: 100%;
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 6px;
+  color: var(--sodium);
+  white-space: nowrap;
+}
+
+/* ---------- テーブル ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+td,
+th {
+  padding: 7px 4px;
+  border-top: 1px dashed var(--line);
+  text-align: left;
+}
+
+th {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-top: none;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+/* ---------- 下見メモ ---------- */
+.heat {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.heat i {
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  background: #2d2024;
+  display: inline-block;
+}
+
+.heat i.on1 {
+  background: var(--teal);
+  box-shadow: 0 0 6px var(--teal);
+}
+
+.heat i.on2 {
+  background: var(--sodium);
+  box-shadow: 0 0 6px var(--sodium);
+}
+
+.heat i.on3 {
+  background: var(--danger);
+  box-shadow: 0 0 6px var(--danger);
+}
+
+.target h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+
+.note {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 8px 10px;
+  transform: rotate(-0.6deg);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+ul.plain {
+  margin: 0;
+  padding-left: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flick,
+  .vacancy .no,
+  .bulbs,
+  .raid.soon .big,
+  .siren {
+    animation: none;
+  }
+}
