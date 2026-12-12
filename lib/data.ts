@@ -120,6 +120,8 @@ export const SOURCES = [
   { name: "Wikily", url: "https://wikily.gg/rob-run/weed-farm-calculator" },
   { name: "MetaForge", url: "https://metaforge.app/rob-run/database/valuables" },
   { name: "Neonsect（更新履歴）", url: "https://neonsect.com/rob-run/rob-run-patch-notes-november/" },
+  { name: "GAMES.GG（地区）", url: "https://games.gg/rob-run/guides/rob-run-map-every-district-looty-bay-and-key-locations/" },
+  { name: "Timesaver（Looty Bay）", url: "https://timesaver.gg/blog/rob-run-map" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 

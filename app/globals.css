@@ -1041,3 +1041,62 @@ h2.section {
     max-height: 78vh;
   }
 }
+
+/* ---------- 略図マップの文字 ---------- */
+.maplabel {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.maplevel {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  pointer-events: none;
+}
+
+.mapnote {
+  font-family: system-ui, sans-serif;
+  font-size: 9px;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .mapwrap svg {
+    max-height: 70vh;
+  }
+}
+
+/* ---------- 手書き風マップ ---------- */
+.mapwrap.paper {
+  background: #ecdfc2;
+  border: none;
+  border-radius: 2px;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  margin: 6px 2px 16px;
+}
+
+.handlabel {
+  font-family: var(--f-hand, "Permanent Marker"), "Comic Sans MS", cursive;
+  font-size: 11px;
+}
+
+.handlevel {
+  font-family: var(--f-hand, "Permanent Marker"), "Comic Sans MS", cursive;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.handnote {
+  font-family: var(--f-hand, "Permanent Marker"), "Comic Sans MS", cursive;
+  font-size: 8px;
+}
+
+.mapwrap.paper.adding {
+  outline: 2px dashed #d62828;
+  outline-offset: 3px;
+  cursor: crosshair;
+}

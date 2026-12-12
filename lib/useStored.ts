@@ -42,4 +42,5 @@ export const KEYS = {
   grow: "rr.grow",
   map: "rr.map",
   mapImage: "rr.mapImage",
+  handpins: "rr.handpins",
 };
