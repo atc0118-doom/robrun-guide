@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Special_Elite, Yellowtail } from "next/font/google";
+import { Bebas_Neue, Noto_Sans_JP, Special_Elite, Yellowtail } from "next/font/google";
 import Header from "@/components/Header";
 import { DATA_UPDATED, SOURCES } from "@/lib/data";
 import "./globals.css";
@@ -7,6 +7,7 @@ import "./globals.css";
 const sign = Bebas_Neue({ weight: "400", subsets: ["latin"], variable: "--f-sign" });
 const script = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--f-script" });
 const type = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--f-type" });
+const jp = Noto_Sans_JP({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-jp", preload: false });
 
 export const metadata: Metadata = {
   title: "ROB RUN 攻略ツール（非公式）",
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${sign.variable} ${script.variable} ${type.variable}`}>
+    <html lang="ja" className={`${sign.variable} ${script.variable} ${type.variable} ${jp.variable}`}>
       <body>
         <Header />
         <main className="main">{children}</main>

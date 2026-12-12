@@ -1,189 +1,111 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { KEYS, useStored } from "@/lib/useStored";
-import {
-  DAY_PLAN,
-  EMPTY_WIPE,
-  REGIONS,
-  Region,
-  SERVER_DAYS,
-  WipeSettings,
-  formatJst,
-  fromOpenDate,
-  fromRemaining,
-  serverDay,
-  splitRemaining,
-} from "@/lib/wipe";
+import { EMPTY_WIPE, WipeSettings, formatJst, serverDay, splitRemaining, SERVER_DAYS } from "@/lib/wipe";
+import { usePlayers } from "@/lib/usePlayers";
+import { GUIDES, NEWS } from "@/lib/content";
 
-function todayLocal() {
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
+const TOOLS = [
+  { href: "/wipe", en: "CHECKOUT", ja: "ワイプの残り時間", icon: "⏱" },
+  { href: "/route", en: "SHIPMENTS", ja: "解放ルートと費用", icon: "☑" },
+  { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },
+  { href: "/items", en: "THE FENCE", ja: "アイテム売値", icon: "$" },
+  { href: "/map", en: "THE MAP", ja: "ピン打ちマップ", icon: "⌖" },
+  { href: "/calc", en: "DIRTY MONEY", ja: "金策計算", icon: "¥" },
+  { href: "/scout", en: "CASING", ja: "強盗の下見メモ", icon: "◎" },
+  { href: "/players", en: "WHO'S IN", ja: "同時接続数", icon: "☺" },
+];
 
-export default function TimerPage() {
-  const [wipe, setWipe, loaded] = useStored<WipeSettings>(KEYS.wipe, EMPTY_WIPE);
+export default function Home() {
+  const [wipe] = useStored<WipeSettings>(KEYS.wipe, EMPTY_WIPE);
+  const { count, error } = usePlayers();
   const [now, setNow] = useState(() => Date.now());
-  const [mode, setMode] = useState<"remain" | "open">("remain");
-  const [region, setRegion] = useState<Region>("eu");
-  const [openDate, setOpenDate] = useState(todayLocal);
-  const [rd, setRd] = useState(6);
-  const [rh, setRh] = useState(0);
-  const [rm, setRm] = useState(0);
-  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
 
-  const hasWipe = wipe.wipeAt !== null;
-  const showForm = loaded && (!hasWipe || editing);
-
-  function save(s: WipeSettings | null) {
-    if (!s) return;
-    setWipe(s);
-    setEditing(false);
-  }
-
-  const left = hasWipe ? (wipe.wipeAt as number) - now : 0;
-  const r = splitRemaining(left);
+  const left = wipe.wipeAt ? wipe.wipeAt - now : null;
+  const r = splitRemaining(left ?? 0);
   const day = serverDay(wipe, now);
-  const over = hasWipe && left <= 0;
-  const soon = hasWipe && left > 0 && left < 2 * 3600000;
+  const latest = NEWS[0];
 
   return (
     <>
-      <h1>Check-out Time</h1>
-      <p className="sub">チェックアウト＝サーバーのワイプ（Federal Raid）までの残り時間</p>
+      <h1>Welcome, Hobo</h1>
+      <p className="sub">ROB RUN の非公式 攻略ツール。ワイプ、栽培、売値、マップをひとつの宿で。</p>
 
-      {hasWipe && !editing && (
-        <div className={"card raid " + (soon ? "soon" : "")}>
-          {soon && <div className="siren" />}
-          <span className={"tag " + (soon ? "r" : "y")}>{soon ? "WIPE IMMINENT" : "ROOM " + String(day ?? 0).padStart(3, "0")}</span>
-          <div className="label">FEDERAL RAID IN</div>
-          {over ? (
-            <div className="big danger">RAIDED</div>
-          ) : (
-            <div className="big">
-              {r.d}D {String(r.h).padStart(2, "0")}:{String(r.m).padStart(2, "0")}:{String(r.s).padStart(2, "0")}
-            </div>
-          )}
-          <div className="muted">
-            {formatJst(wipe.wipeAt as number)}（日本時間）・{wipe.label}
-          </div>
-          {day !== null && !over && (
-            <div className="days">
-              {Array.from({ length: SERVER_DAYS }, (_, i) => i + 1).map((d) => (
-                <div key={d} className={d < day ? "past" : d === day ? "now" : d === SERVER_DAYS ? "last" : ""}>
-                  <small>DAY</small>
-                  {d}
-                </div>
-              ))}
-            </div>
-          )}
-          <div style={{ marginTop: 12 }}>
-            <button className="ghost small" onClick={() => setEditing(true)}>
-              サーバーを変更
-            </button>
-          </div>
-        </div>
-      )}
-
-      {showForm && (
-        <div className="card">
-          <span className="tag y">SERVER</span>
-          <h2>サーバーを設定</h2>
-          <div className="tabs">
-            <button className={mode === "remain" ? "on" : ""} onClick={() => setMode("remain")}>
-              ゲーム内の残り時間から
-            </button>
-            <button className={mode === "open" ? "on" : ""} onClick={() => setMode("open")}>
-              開いた日から
-            </button>
-          </div>
-
-          {mode === "remain" ? (
+      <div className="grid2">
+        <Link href="/wipe" className="card cardlink mini">
+          <span className="tag y">CHECKOUT</span>
+          {left !== null && left > 0 ? (
             <>
-              <p className="muted">ゲーム内のサーバータイマーを見て入力。いちばん正確です。</p>
-              <div className="row" style={{ flexWrap: "nowrap" }}>
-                <div>
-                  <label>日</label>
-                  <input type="number" min={0} max={7} value={rd} onChange={(e) => setRd(Number(e.target.value))} />
-                </div>
-                <div>
-                  <label>時間</label>
-                  <input type="number" min={0} max={23} value={rh} onChange={(e) => setRh(Number(e.target.value))} />
-                </div>
-                <div>
-                  <label>分</label>
-                  <input type="number" min={0} max={59} value={rm} onChange={(e) => setRm(Number(e.target.value))} />
-                </div>
+              <div className="minibig">
+                {r.d}D {String(r.h).padStart(2, "0")}:{String(r.m).padStart(2, "0")}
+                <small>:{String(r.s).padStart(2, "0")}</small>
               </div>
-              <div style={{ marginTop: 10 }}>
-                <button onClick={() => save(fromRemaining(rd || 0, rh || 0, rm || 0))}>この時間で設定</button>
+              <div className="muted" style={{ fontSize: 11 }}>
+                {day}/{SERVER_DAYS}日目・{formatJst(wipe.wipeAt as number)}
               </div>
             </>
           ) : (
             <>
-              <p className="muted">
-                ヨーロッパは毎日17:00 UTC（日本時間 翌2:00）、US Eastは毎日20:00 NY時間（日本時間 翌10:00）に新サーバーが開き、7日後にワイプされます。
-              </p>
-              <div className="grid2">
-                <div>
-                  <label>地域</label>
-                  <select value={region} onChange={(e) => setRegion(e.target.value as Region)}>
-                    {(Object.keys(REGIONS) as Region[]).map((k) => (
-                      <option key={k} value={k}>
-                        {REGIONS[k].label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label>開いた日（現地の日付）</label>
-                  <input type="date" value={openDate} onChange={(e) => setOpenDate(e.target.value)} />
-                </div>
-              </div>
-              <div style={{ marginTop: 10 }}>
-                <button onClick={() => save(fromOpenDate(region, openDate))}>この日で設定</button>
+              <div className="minibig">--:--</div>
+              <div className="muted" style={{ fontSize: 11 }}>
+                {left !== null ? "ワイプ済み。次のサーバーを設定" : "タップして自分のサーバーを設定"}
               </div>
             </>
           )}
-          {hasWipe && (
-            <div style={{ marginTop: 10 }}>
-              <button className="ghost small" onClick={() => setEditing(false)}>
-                キャンセル
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {day !== null && !over && !editing && (
-        <div className="card">
-          <span className="tag">TODAY'S JOB</span>
-          <h2>{day}日目にやること</h2>
-          <ul className="todo">
-            {(DAY_PLAN[day] ?? []).map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="card">
-        <span className="tag">CONFISCATED</span>
-        <h2>ワイプで消えるもの・残るもの</h2>
-        <p className="muted" style={{ margin: 0 }}>
-          消える：現金、口座のお金、拠点、武器、アイテム、車、研究。
-          <br />
-          残る：刑期、タトゥー・見た目、バトルパス。レベルや経験値はありません。
-          <br />
-          ワイプ時刻はコミュニティの計算です。ズレたときはゲーム内タイマーを優先してください。
-        </p>
+        </Link>
+        <Link href="/players" className="card cardlink mini">
+          <span className="tag">LIVE</span>
+          <div className="minibig teal">{count === null ? (error ? "—" : "…") : count.toLocaleString("en-US")}</div>
+          <div className="muted" style={{ fontSize: 11 }}>
+            今プレイ中（Steam）
+          </div>
+        </Link>
       </div>
+
+      <Link href="/news" className="card cardlink">
+        <span className="tag r">NEW {latest.date.replace(/-/g, ".")}</span>
+        <h2 style={{ marginBottom: 4 }}>{latest.title}</h2>
+        <p className="muted" style={{ margin: 0 }}>
+          {latest.points[0]}
+        </p>
+        <p className="accent" style={{ margin: "6px 0 0", fontSize: 13 }}>
+          アップデート情報をすべて見る →
+        </p>
+      </Link>
+
+      <h2 className="section">TOOLS</h2>
+      <div className="tiles">
+        {TOOLS.map((t) => (
+          <Link key={t.href} href={t.href} className="tile">
+            <span className="ticon">{t.icon}</span>
+            <b>{t.en}</b>
+            <span>{t.ja}</span>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="section">GUIDES</h2>
+      {GUIDES.slice(0, 3).map((g) => (
+        <Link key={g.slug} href={`/guides/${g.slug}`} className="card cardlink">
+          <span className="pill" style={{ float: "right" }}>
+            {g.tag}
+          </span>
+          <h2 style={{ marginBottom: 2 }}>{g.title}</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            {g.lead}
+          </p>
+        </Link>
+      ))}
+      <p>
+        <Link href="/guides">ガイドをすべて見る →</Link>
+      </p>
     </>
   );
 }

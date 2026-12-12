@@ -39,4 +39,7 @@ export const KEYS = {
   runs: "rr.runs",
   funds: "rr.funds",
   scout: "rr.scout",
+  grow: "rr.grow",
+  map: "rr.map",
+  mapImage: "rr.mapImage",
 };

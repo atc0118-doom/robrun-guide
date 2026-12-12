@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-11";
+export const DATA_UPDATED = "2026-12-12";
 
 export type Item = {
   id: string;
@@ -24,7 +24,7 @@ export const ROUTE: Step[] = [
     id: "s1",
     title: "ゴミ箱漁りと小さな店で元手を作る",
     when: "1日目",
-    note: "マスクを着ける前に私服で下見。盗んだ物は同じ訪問のうちに売って現金化する。ソロの悪名（Notoriety）は4から。",
+    note: "マスクを着ける前に私服で下見。盗んだ物は同じ訪問のうちに売って現金化する。混合モードのソロは悪名（Notoriety）5から（12月10日のアップデート以降）。",
     items: [{ id: "trash", name: "ゴミ箱・小さな店（準備不要）", research: 0, purchase: 0 }],
   },
   {
@@ -115,10 +115,15 @@ export const GOALS = [
 export const METHODS = ["店舗強盗", "銀行強盗", "カーゴ", "ゴミ箱漁り", "栽培", "警察", "その他"];
 
 export const SOURCES = [
-  { name: "Rob Run Wiki（robrun-wiki.com）", url: "https://robrun-wiki.com/ja/" },
-  { name: "ROB RUN攻略Wiki（Gamerch）", url: "https://gamerch.com/rubrun/" },
-  { name: "Rob Run攻略（robrun.blog）", url: "https://robrun.blog/ja/" },
+  { name: "Rob Run Wiki", url: "https://robrun-wiki.com/ja/" },
+  { name: "Gamerch", url: "https://gamerch.com/rubrun/" },
+  { name: "Wikily", url: "https://wikily.gg/rob-run/weed-farm-calculator" },
+  { name: "MetaForge", url: "https://metaforge.app/rob-run/database/valuables" },
+  { name: "Neonsect（更新履歴）", url: "https://neonsect.com/rob-run/rob-run-patch-notes-november/" },
+  { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
+
+export const STEAM_APP_ID = 4262460;
 
 export type Checked = Record<string, boolean>;
 
