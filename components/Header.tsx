@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 export default function Header() {
   return (
     <header className="header">
-      <div className="brand">
+      <div className="brand wrap">
         <div>
           <b className="neon">
             ROB R<span className="flick">U</span>N

@@ -38,7 +38,7 @@ export default function Home() {
       <h1>Welcome, Hobo</h1>
       <p className="sub">ROB RUN の非公式 攻略ツール。ワイプ、栽培、売値、マップをひとつの宿で。</p>
 
-      <div className="grid2">
+      <div className="hubtop">
         <Link href="/wipe" className="card cardlink mini">
           <span className="tag y">CHECKOUT</span>
           {left !== null && left > 0 ? (
@@ -67,9 +67,8 @@ export default function Home() {
             今プレイ中（Steam）
           </div>
         </Link>
-      </div>
 
-      <Link href="/news" className="card cardlink">
+      <Link href="/news" className="card cardlink news">
         <span className="tag r">NEW {latest.date.replace(/-/g, ".")}</span>
         <h2 style={{ marginBottom: 4 }}>{latest.title}</h2>
         <p className="muted" style={{ margin: 0 }}>
@@ -79,6 +78,7 @@ export default function Home() {
           アップデート情報をすべて見る →
         </p>
       </Link>
+      </div>
 
       <h2 className="section">TOOLS</h2>
       <div className="tiles">
@@ -92,6 +92,7 @@ export default function Home() {
       </div>
 
       <h2 className="section">GUIDES</h2>
+      <div className="cols3">
       {GUIDES.slice(0, 3).map((g) => (
         <Link key={g.slug} href={`/guides/${g.slug}`} className="card cardlink">
           <span className="pill" style={{ float: "right" }}>
@@ -103,6 +104,7 @@ export default function Home() {
           </p>
         </Link>
       ))}
+      </div>
       <p>
         <Link href="/guides">ガイドをすべて見る →</Link>
       </p>

@@ -21,12 +21,14 @@ export default function Nav() {
   const active = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
   return (
     <nav className="nav">
+      <div className="wrap navin">
       {LINKS.map((l) => (
         <Link key={l.href} href={l.href} className={active(l.href) ? "active" : ""}>
           <small>{l.en}</small>
           <em>{l.ja}</em>
         </Link>
       ))}
+      </div>
     </nav>
   );
 }

@@ -95,6 +95,7 @@ export default function GrowPage() {
         </p>
       </div>
 
+      <div className="cols2">
       {tables.map((t) => {
         const sec = cycleSeconds(t.gear);
         const ready = t.startedAt ? t.startedAt + sec * 1000 : null;
@@ -169,6 +170,7 @@ export default function GrowPage() {
           </div>
         );
       })}
+      </div>
 
       <div className="row" style={{ marginBottom: 16 }}>
         <button onClick={addTable} disabled={tables.length >= TABLES_PER_ROOM}>

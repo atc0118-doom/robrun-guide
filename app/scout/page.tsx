@@ -182,6 +182,7 @@ export default function ScoutPage() {
         </div>
       )}
 
+      <div className="cols2">
       {list.map((t) => (
         <div className="card target" key={t.id}>
           <span className={"tag " + (t.risk === 3 ? "r" : "")}>TARGET FILE</span>
@@ -234,6 +235,7 @@ export default function ScoutPage() {
           </div>
         </div>
       ))}
+      </div>
 
       <div className="card">
         <span className="tag">STASH</span>

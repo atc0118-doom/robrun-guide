@@ -47,6 +47,7 @@ export default function RoutePage() {
         )}
       </div>
 
+      <div className="cols2">
       {ROUTE.map((step, idx) => {
         const done = stepDone(step, checked);
         return (
@@ -83,6 +84,7 @@ export default function RoutePage() {
           </div>
         );
       })}
+      </div>
 
       <div className="card">
         <span className="tag r">SKIP</span>

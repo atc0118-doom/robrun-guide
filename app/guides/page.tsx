@@ -8,6 +8,7 @@ export default function GuidesPage() {
     <>
       <h1>Street Smarts</h1>
       <p className="sub">知っておくと得する ROB RUN の基本</p>
+      <div className="cols2">
       {GUIDES.map((g, i) => (
         <Link key={g.slug} href={`/guides/${g.slug}`} className="card cardlink">
           <span className="tag">FILE {String(i + 1).padStart(2, "0")}</span>
@@ -20,6 +21,7 @@ export default function GuidesPage() {
           </p>
         </Link>
       ))}
+      </div>
     </>
   );
 }
