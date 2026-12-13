@@ -16,6 +16,7 @@ const ALL = [
   ["/glossary", "用語集"],
   ["/faq", "よくある質問"],
   ["/news", "アップデート情報"],
+  ["/about", "データについて"],
 ];
 
 export default function FooterLinks() {
