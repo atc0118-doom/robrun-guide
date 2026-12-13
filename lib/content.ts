@@ -5,6 +5,14 @@ export type NewsItem = { date: string; title: string; points: string[] };
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-11",
+    title: "ホットフィックス：混合モードの警官が4人に戻る",
+    points: [
+      "混合モードの警官の数を4人に戻した（12月10日の更新で5人になっていた）",
+      "ワイプからの日数が大きく違うサーバーのプレイヤー同士が、街で出会いにくくなるようマッチングを調整",
+    ],
+  },
+  {
     date: "2026-12-10",
     title: "ソロ専用の街が期間限定で登場",
     points: [

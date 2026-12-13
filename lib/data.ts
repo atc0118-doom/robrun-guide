@@ -133,6 +133,7 @@ export const SOURCES = [
   { name: "GAMES.GG（宝くじ）", url: "https://games.gg/rob-run/guides/rob-run-lottery-ticket-what-to-do-with-it-and-what-it-pays/" },
   { name: "MetaForge（Lenny's Motel・チップ）", url: "https://metaforge.app/rob-run/lennys-motel-guide-rob-run" },
   { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
+  { name: "RobRun Wiki Hub（アイテム売値）", url: "https://robrunwikihub.com/items/" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
