@@ -17,6 +17,8 @@ const TOOLS = [
   { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },
   { href: "/items", en: "THE FENCE", ja: "売値＋悪名ボーナス", icon: "$" },
   { href: "/weapons", en: "ARMORY", ja: "武器一覧", icon: "✚" },
+  { href: "/gear", en: "CLOSET", ja: "アーマー・バッグ・薬", icon: "▣" },
+  { href: "/specials", en: "ODD JOBS", ja: "カメラ・宝くじ・カジノ", icon: "★" },
   { href: "/vehicles", en: "GARAGE", ja: "車両一覧", icon: "◐" },
   { href: "/map", en: "THE MAP", ja: "手書きマップ", icon: "⌖" },
   { href: "/calc", en: "DIRTY MONEY", ja: "金策計算", icon: "¥" },

@@ -63,7 +63,7 @@ export const ITEMS: ItemRow[] = [
   { name: "Costume Jewelry", cat: "宝飾品", rarity: "common", sell: 150, size: [1, 1], stack: 50, where: "グランドホテル、宝石店（西）など", desc: "安いアクセサリー。50個まで重ねられる" },
   { name: "Electronics", cat: "電子機器", rarity: "common", sell: 50, size: [1, 1], stack: 50, where: "家電店（サニービーチ・ダウンタウン）", desc: "安い電子部品。50個まで重ねられる" },
   { name: "Medications", cat: "医療品", rarity: "common", sell: 50, size: [1, 1], stack: 50, where: "薬局（サニービーチ・ダウンタウン）", desc: "薬。50個まで重ねられる" },
-  { name: "Action Camera Lv3（満タン）", cat: "特殊", rarity: "legendary", sell: 200000, note: "犯罪行為で映像がたまる" },
+  { name: "Action Camera Lv3（満タン）", cat: "特殊", rarity: "legendary", sell: 200000, note: "持ち歩いて犯罪をすると映像がたまり、満タンで高く売れる。くわしくは特殊アイテムのページ", size: [2, 1] },
   { name: "Action Camera Lv3（途中）", cat: "特殊", rarity: "legendary", sell: 5000 },
   { name: "Action Camera Lv2（満タン）", cat: "特殊", rarity: "epic", sell: 100000 },
   { name: "Action Camera Lv2（途中）", cat: "特殊", rarity: "epic", sell: 3000 },

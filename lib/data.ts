@@ -127,6 +127,11 @@ export const SOURCES = [
   { name: "Timesaver（車両・レンタカー）", url: "https://timesaver.gg/blog/rob-run-cars" },
   { name: "MetaForge（車のパーツ）", url: "https://metaforge.app/rob-run/rob-run-vehicle-upgrades-every-car-part-car-and-trunk-size" },
   { name: "Rob Run Wiki（アイテムの大きさ・場所）", url: "https://robrun-wiki.com/en/wiki/valuables/" },
+  { name: "MetaForge（アーマー・バッグ）", url: "https://metaforge.app/rob-run/best-body-armour-and-bags-in-rob-run" },
+  { name: "GamingProMax（装備・薬）", url: "https://gamingpromax.com/rob-run-all-equipment-list/" },
+  { name: "Wikily（アクションカメラ）", url: "https://wikily.gg/rob-run/tools/action-camera" },
+  { name: "GAMES.GG（宝くじ）", url: "https://games.gg/rob-run/guides/rob-run-lottery-ticket-what-to-do-with-it-and-what-it-pays/" },
+  { name: "MetaForge（Lenny's Motel・チップ）", url: "https://metaforge.app/rob-run/lennys-motel-guide-rob-run" },
   { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
