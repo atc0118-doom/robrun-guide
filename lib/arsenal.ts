@@ -98,19 +98,22 @@ export type Car = {
   research: number;
   buy: number;
   req: string;
+  bagSlots: number; // トランクバッグを付けられる数
+  rackSlots: number; // カーゴラックを付けられる数
 };
 
 export const CARS: Car[] = [
-  { name: "Fukurou Tensa", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし" },
-  { name: "Longhorn Van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし" },
-  { name: "Royal E", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa" },
-  { name: "Longhorn Titan", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—" },
-  { name: "Royal J", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan" },
-  { name: "Longhorn Wild", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—" },
-  { name: "Buletti Soltempra", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild" },
+  { name: "Fukurou Tensa", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし", bagSlots: 2, rackSlots: 3 },
+  { name: "Royal E", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Titan", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—", bagSlots: 2, rackSlots: 1 },
+  { name: "Royal J", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan", bagSlots: 3, rackSlots: 2 },
+  { name: "Longhorn Wild", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—", bagSlots: 1, rackSlots: 1 },
+  { name: "Buletti Soltempra", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild", bagSlots: 1, rackSlots: 0 },
 ];
 
 export const RENTAL = {
+  name: "Fukurou Spark",
   where: "いちばん近い Parking Terminal",
   price: "無料",
   rules: [
@@ -140,6 +143,46 @@ export const OTHER_VEHICLES: OtherVehicle[] = [
     price: "買えない",
     rules: ["警官として出勤すると、Looty Bay の警察署でそのシフトの間だけ支給される"],
   },
+];
+
+export type CarPart = { name: string; group: "speed" | "accel" | "handling" | "trunk" | "cargo" | "other"; effect: string; research: number; buy: number; tier: 1 | 2 | 3 };
+
+export const PART_GROUPS: Record<CarPart["group"], string> = {
+  speed: "最高速",
+  accel: "加速",
+  handling: "ハンドリング",
+  trunk: "トランク",
+  cargo: "カーゴ",
+  other: "その他",
+};
+
+export const CAR_PARTS: CarPart[] = [
+  { name: "ECU", group: "speed", effect: "最高速アップ", research: 30000, buy: 14000, tier: 1 },
+  { name: "Improved ECU", group: "speed", effect: "最高速アップ（中）", research: 160000, buy: 75000, tier: 2 },
+  { name: "High-performance ECU", group: "speed", effect: "最高速アップ（大）", research: 260000, buy: 330000, tier: 3 },
+  { name: "Turbo Kit", group: "accel", effect: "加速アップ", research: 110000, buy: 79500, tier: 2 },
+  { name: "Improved Turbo Kit", group: "accel", effect: "加速アップ（大）", research: 210000, buy: 238000, tier: 3 },
+  { name: "Intercooler", group: "accel", effect: "加速アップ", research: 120000, buy: 72000, tier: 2 },
+  { name: "Improved Intercooler", group: "accel", effect: "加速アップ（大）", research: 200000, buy: 270000, tier: 3 },
+  { name: "Steering Rack", group: "handling", effect: "ハンドリングアップ", research: 100000, buy: 68000, tier: 2 },
+  { name: "Reinforced Steering Rack", group: "handling", effect: "ハンドリングアップ（大）", research: 220000, buy: 270000, tier: 3 },
+  { name: "Racing Rotor", group: "handling", effect: "ハンドリングアップ", research: 100000, buy: 61500, tier: 2 },
+  { name: "Trunk Bags", group: "trunk", effect: "トランク +1段", research: 20000, buy: 1200, tier: 1 },
+  { name: "Large Trunk Bags", group: "trunk", effect: "トランク +2段", research: 130000, buy: 70500, tier: 2 },
+  { name: "Spacious Trunk Bags", group: "trunk", effect: "トランク +3段", research: 220000, buy: 270000, tier: 3 },
+  { name: "Cargo Rack", group: "cargo", effect: "カーゴ +1枠", research: 150000, buy: 86500, tier: 2 },
+  { name: "Reinforced Cargo Rack", group: "cargo", effect: "カーゴ +2枠", research: 250000, buy: 350000, tier: 3 },
+  { name: "Police Radio", group: "other", effect: "近くのパトカーと街のイベント情報が見える", research: 200000, buy: 300000, tier: 3 },
+];
+
+export const CUSTOM_NOTES = [
+  "パーツは拠点のノートPCで買い、Shipments で研究して解放する。パーツはそれに合う車を解放したあとに解放される",
+  "付け方：車のボンネットを開けて、バッグからパーツを枠にドラッグするだけ。車のキーカードに新しい性能が出る",
+  "付けたパーツは、死んでも車に残る。お金の使い道としては安全なほう（ワイプではなくなる）",
+  "改造できるのは自分の車だけ。レンタカーには付けられない",
+  "トランクバッグとカーゴラックは、車ごとに付けられる数が決まっている（下の表）",
+  "Longhorn Van にカーゴラック（Reinforced）を3つ付けると、カーゴを12個積める",
+  "見た目（スキン）を変えると、トランクの中身がリセットされる。変える前にトランクを空にしておく",
 ];
 
 export const CAR_NOTES = [

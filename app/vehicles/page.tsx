@@ -1,5 +1,5 @@
 import { money } from "@/lib/data";
-import { CARS, CAR_NOTES, OTHER_VEHICLES, RENTAL } from "@/lib/arsenal";
+import { CARS, CAR_NOTES, CAR_PARTS, CUSTOM_NOTES, OTHER_VEHICLES, PART_GROUPS, CarPart, RENTAL } from "@/lib/arsenal";
 
 export const metadata = { title: "車両一覧 | ROB RUN 攻略ツール（非公式）" };
 
@@ -19,12 +19,17 @@ export default function VehiclesPage() {
   return (
     <>
       <h1>The Garage</h1>
-      <p className="sub">無料のレンタカーと、買える車7台・ヘリ・パトカー</p>
+      <p className="sub">無料のレンタカー、買える車7台、パーツとカスタム、ヘリ・パトカー</p>
 
       <div className="card rental">
         <span className="tag y">RENTAL</span>
         <div className="row" style={{ justifyContent: "space-between" }}>
-          <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", margin: 0 }}>レンタカー</h2>
+          <div>
+            <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", margin: 0 }}>{RENTAL.name}</h2>
+            <div className="muted" style={{ fontSize: 12 }}>
+              レンタカー
+            </div>
+          </div>
           <span className="big cash" style={{ fontSize: 30 }}>
             FREE
           </span>
@@ -57,6 +62,12 @@ export default function VehiclesPage() {
                     </td>
                   </tr>
                   <tr>
+                    <td className="muted">拡張パーツの枠</td>
+                    <td className="num">
+                      バッグ {c.bagSlots} / ラック {c.rackSlots}
+                    </td>
+                  </tr>
+                  <tr>
                     <td className="muted">研究費</td>
                     <td className="num">{money(c.research)}</td>
                   </tr>
@@ -72,6 +83,47 @@ export default function VehiclesPage() {
               </table>
             </div>
           ))}
+      </div>
+
+      <h2 className="section">PARTS & CUSTOM</h2>
+      <div className="cols2">
+        {(Object.keys(PART_GROUPS) as CarPart["group"][]).map((g) => (
+          <div className="card" key={g}>
+            <span className="tag">{PART_GROUPS[g]}</span>
+            <table>
+              <thead>
+                <tr>
+                  <th>パーツ</th>
+                  <th className="num">研究</th>
+                  <th className="num">値段</th>
+                </tr>
+              </thead>
+              <tbody>
+                {CAR_PARTS.filter((p) => p.group === g).map((p) => (
+                  <tr key={p.name}>
+                    <td>
+                      <b>{p.name}</b>
+                      <div className="muted" style={{ fontSize: 11 }}>
+                        {p.effect}・区域{"I".repeat(p.tier)}
+                      </div>
+                    </td>
+                    <td className="num">{money(p.research)}</td>
+                    <td className="num cash">{money(p.buy)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+
+      <div className="card">
+        <span className="tag y">GARAGE TIPS</span>
+        <ul className="todo">
+          {CUSTOM_NOTES.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
       </div>
 
       <h2 className="section">OTHER RIDES</h2>

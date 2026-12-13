@@ -125,6 +125,7 @@ export const SOURCES = [
   { name: "MetaForge（武器）", url: "https://metaforge.app/rob-run/best-weapons-in-rob-run" },
   { name: "Overgear（車両）", url: "https://overgear.com/guides/rob-run/best-cars/" },
   { name: "Timesaver（車両・レンタカー）", url: "https://timesaver.gg/blog/rob-run-cars" },
+  { name: "MetaForge（車のパーツ）", url: "https://metaforge.app/rob-run/rob-run-vehicle-upgrades-every-car-part-car-and-trunk-size" },
   { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
