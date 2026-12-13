@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import MenuButton from "@/components/MenuButton";
 
 export default function Header() {
   return (
@@ -10,9 +11,12 @@ export default function Header() {
           </b>
           <div className="script">guide &amp; motel</div>
         </div>
-        <div className="vacancy">
-          <span className="no">NO</span> VACANCY
-          <small>非公式 攻略ツール</small>
+        <div className="brandright">
+          <div className="vacancy">
+            <span className="no">NO</span> VACANCY
+            <small>非公式 攻略ツール</small>
+          </div>
+          <MenuButton />
         </div>
       </div>
       <div className="bulbs" />
