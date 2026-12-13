@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { money } from "@/lib/data";
-import { CATEGORIES, FENCE_BONUS, ITEMS, RARITY, Rarity, SMUGGLER_BONUS, buyerOf, priceAt } from "@/lib/items";
+import { CATEGORIES, FENCE_BONUS, ITEMS, RARITY, Rarity, SMUGGLER_BONUS, buyerOf, perSlot, priceAt } from "@/lib/items";
 
 export default function ItemsPage() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("all");
   const [rarity, setRarity] = useState<string>("all");
-  const [sort, setSort] = useState<"high" | "low" | "name">("high");
+  const [sort, setSort] = useState<"high" | "slot" | "low" | "name">("high");
+  const [open, setOpen] = useState<string | null>(null);
   const [lv, setLv] = useState(1);
 
   const list = ITEMS.filter(
@@ -16,7 +17,7 @@ export default function ItemsPage() {
       (cat === "all" || i.cat === cat) &&
       (rarity === "all" || i.rarity === rarity) &&
       (!q || (i.name + i.cat + (i.note ?? "")).toLowerCase().includes(q.toLowerCase())),
-  ).sort((a, b) => (sort === "high" ? priceAt(b, lv) - priceAt(a, lv) : sort === "low" ? priceAt(a, lv) - priceAt(b, lv) : a.name.localeCompare(b.name)));
+  ).sort((a, b) => (sort === "high" ? priceAt(b, lv) - priceAt(a, lv) : sort === "slot" ? (perSlot(b) ?? -1) - (perSlot(a) ?? -1) : sort === "low" ? priceAt(a, lv) - priceAt(b, lv) : a.name.localeCompare(b.name)));
 
   return (
     <>
@@ -61,6 +62,9 @@ export default function ItemsPage() {
           <button className={sort === "high" ? "on" : ""} onClick={() => setSort("high")}>
             高い順
           </button>
+          <button className={sort === "slot" ? "on" : ""} onClick={() => setSort("slot")}>
+            1マスの価値順
+          </button>
           <button className={sort === "low" ? "on" : ""} onClick={() => setSort("low")}>
             安い順
           </button>
@@ -75,26 +79,60 @@ export default function ItemsPage() {
         <table>
           <tbody>
             {list.map((i) => (
-              <tr key={i.name}>
-                <td>
-                  <div style={{ fontWeight: 700 }}>{i.name}</div>
-                  <div style={{ fontSize: 11 }}>
-                    <span style={{ color: RARITY[i.rarity].color }}>● {RARITY[i.rarity].label}</span>
-                    <span className="muted"> ・ {i.cat}</span>
-                  </div>
-                  {i.note && (
-                    <div className="muted" style={{ fontSize: 11 }}>
-                      {i.note}
+              <Fragment key={i.name}>
+                <tr onClick={() => setOpen(open === i.name ? null : i.name)} style={{ cursor: "pointer" }}>
+                  <td>
+                    <div style={{ fontWeight: 700 }}>
+                      {i.name}
+                      {i.size && <span className="sizechip">{i.size[0]}×{i.size[1]}</span>}
                     </div>
-                  )}
-                </td>
-                <td className="num cash" style={{ verticalAlign: "top" }}>
-                  {money(priceAt(i, lv))}
-                  <div className="muted" style={{ fontSize: 10, fontWeight: 400 }}>
-                    {buyerOf(i) === "fence" ? "Fence" : buyerOf(i) === "smuggler" ? "Smuggler" : ""}
-                  </div>
-                </td>
-              </tr>
+                    <div style={{ fontSize: 11 }}>
+                      <span style={{ color: RARITY[i.rarity].color }}>● {RARITY[i.rarity].label}</span>
+                      <span className="muted"> ・ {i.cat}</span>
+                    </div>
+                  </td>
+                  <td className="num cash" style={{ verticalAlign: "top" }}>
+                    {money(priceAt(i, lv))}
+                    <div className="muted" style={{ fontSize: 10, fontWeight: 400 }}>
+                      {open === i.name ? "▲" : "▼"} {buyerOf(i) === "fence" ? "Fence" : buyerOf(i) === "smuggler" ? "Smuggler" : ""}
+                    </div>
+                  </td>
+                </tr>
+                {open === i.name && (
+                  <tr className="itemdetail">
+                    <td colSpan={2}>
+                      {(i.desc || i.note) && (
+                        <p style={{ margin: "0 0 6px" }}>
+                          {i.desc}
+                          {i.desc && i.note ? "。" : ""}
+                          {i.note}
+                        </p>
+                      )}
+                      <div className="detailgrid">
+                        <div>
+                          <span>大きさ</span>
+                          <b>{i.size ? `${i.size[0]}×${i.size[1]}マス` : "—"}</b>
+                        </div>
+                        <div>
+                          <span>重ねられる数</span>
+                          <b>{i.stack ? `${i.stack}個` : i.size ? "1個" : "—"}</b>
+                        </div>
+                        <div>
+                          <span>1マスあたり</span>
+                          <b className="cash">{perSlot(i) !== null ? money(Math.round(priceAt(i, lv) / (i.size![0] * i.size![1]))) : "—"}</b>
+                        </div>
+                        <div>
+                          <span>売る相手</span>
+                          <b>{buyerOf(i) === "fence" ? "Fence" : buyerOf(i) === "smuggler" ? "Smuggler" : "—"}</b>
+                        </div>
+                      </div>
+                      <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>
+                        見つかる場所：{i.where ?? "まだ調べ中"}
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
           </tbody>
         </table>
@@ -102,7 +140,7 @@ export default function ItemsPage() {
       </div>
 
       <p className="muted">
-        売値の目安です。全アイテムではなく、よく見るものと高額なものを中心に載せています。コレクション系の小物は、3つそろえて箱にするとバラ売りより大幅に高くなります。
+        行をタップすると、説明・大きさ・1マスあたりの値段・見つかる場所が出ます。売値の目安です。全アイテムではなく、よく見るものと高額なものを中心に載せています。コレクション系の小物は、3つそろえて箱にするとバラ売りより大幅に高くなります。
       </p>
     </>
   );

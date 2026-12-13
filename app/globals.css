@@ -1267,3 +1267,47 @@ details.faq p {
   border-color: rgba(125, 255, 154, 0.5);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(125, 255, 154, 0.15);
 }
+
+/* ---------- アイテム詳細 ---------- */
+.sizechip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+
+tr.itemdetail td {
+  border-top: none;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px 10px 10px;
+  font-size: 13px;
+}
+
+.detailgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.detailgrid div {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 4px 2px;
+}
+
+.detailgrid span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.detailgrid b {
+  font-size: 12px;
+}
