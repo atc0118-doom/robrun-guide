@@ -110,8 +110,39 @@ export const CARS: Car[] = [
   { name: "Buletti Soltempra", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild" },
 ];
 
+export const RENTAL = {
+  where: "いちばん近い Parking Terminal",
+  price: "無料",
+  rules: [
+    "自分の車（使える車）を持っていないときだけ借りられる",
+    "チュートリアルでは Lenny's Motel で借りる流れになっている",
+    "改造（アップグレード）はできない。改造できるのは自分の車だけ",
+    "自分の車を手に入れると、レンタカーは回収される。トランクに入れていた物はその場に落ちるので、先に出しておく",
+    "最初はレンタカーで十分。お金は区画や栽培に回して、車は稼げるようになってから",
+  ],
+};
+
+export type OtherVehicle = { name: string; kind: string; price: string; rules: string[] };
+
+export const OTHER_VEHICLES: OtherVehicle[] = [
+  {
+    name: "Romanov R8",
+    kind: "ヘリコプター（エキゾチック）",
+    price: "キー $10,000,000・研究 $2,000,000",
+    rules: [
+      "買えるのは拠点が中央の地区（Highlands）にある人だけ。拾って手に入ることもある",
+      "置き場に Helipad が必要（研究 $200,000・購入 $500,000。Large Car Garage の次）",
+    ],
+  },
+  {
+    name: "パトカー",
+    kind: "警官専用",
+    price: "買えない",
+    rules: ["警官として出勤すると、Looty Bay の警察署でそのシフトの間だけ支給される"],
+  },
+];
+
 export const CAR_NOTES = [
-  "車を持っていないときは、Parking Terminal で無料のレンタル車を出せる",
   "自分の車を持つには、区画に家かガレージが必要。車のキーはキーロッカーにしまう",
   "車は研究したあと Trade Laptop で買う",
   "持っている車もワイプ（Federal Raid）でなくなる",

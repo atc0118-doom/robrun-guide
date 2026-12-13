@@ -1262,3 +1262,8 @@ details.faq p {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.card.rental {
+  border-color: rgba(125, 255, 154, 0.5);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(125, 255, 154, 0.15);
+}

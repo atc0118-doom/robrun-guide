@@ -1,5 +1,5 @@
 import { money } from "@/lib/data";
-import { CARS, CAR_NOTES } from "@/lib/arsenal";
+import { CARS, CAR_NOTES, OTHER_VEHICLES, RENTAL } from "@/lib/arsenal";
 
 export const metadata = { title: "車両一覧 | ROB RUN 攻略ツール（非公式）" };
 
@@ -19,8 +19,25 @@ export default function VehiclesPage() {
   return (
     <>
       <h1>The Garage</h1>
-      <p className="sub">買える車7台の性能・積める量・値段（安い順）</p>
+      <p className="sub">無料のレンタカーと、買える車7台・ヘリ・パトカー</p>
 
+      <div className="card rental">
+        <span className="tag y">RENTAL</span>
+        <div className="row" style={{ justifyContent: "space-between" }}>
+          <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", margin: 0 }}>レンタカー</h2>
+          <span className="big cash" style={{ fontSize: 30 }}>
+            FREE
+          </span>
+        </div>
+        <div className="muted">借りる場所：{RENTAL.where}</div>
+        <ul className="todo" style={{ marginTop: 8 }}>
+          {RENTAL.rules.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </div>
+
+      <h2 className="section">FOR SALE</h2>
       <div className="cols2">
         {[...CARS]
           .sort((a, b) => a.buy - b.buy)
@@ -55,6 +72,24 @@ export default function VehiclesPage() {
               </table>
             </div>
           ))}
+      </div>
+
+      <h2 className="section">OTHER RIDES</h2>
+      <div className="cols2">
+        {OTHER_VEHICLES.map((v) => (
+          <div className="card" key={v.name}>
+            <span className="tag">{v.kind}</span>
+            <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", marginBottom: 2 }}>{v.name}</h2>
+            <div className="cash" style={{ fontSize: 13 }}>
+              {v.price}
+            </div>
+            <ul className="todo" style={{ marginTop: 6 }}>
+              {v.rules.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="card">
