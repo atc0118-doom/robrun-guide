@@ -13,6 +13,8 @@ ROB RUN用のスマホ向け攻略ツール。Next.js（App Router）＋TypeScri
 - **金策計算**（`/calc`）：目標までの不足額と時間、稼ぎ方ごとの時給ランキング
 - **下見メモ**（`/scout`）：店ごとの出口・売り場・逃げ道
 - **同接数**（`/players`）：Steamの同時接続数（`/api/players` がSteam公開APIを5分キャッシュで取得）
+- **武器**（`/weapons`）、**車両**（`/vehicles`）
+- **用語集**（`/glossary`）、**よくある質問**（`/faq`）
 - **ガイド**（`/guides`）と **アップデート情報**（`/news`）
 
 ## 公開の手順
@@ -30,6 +32,9 @@ ROB RUN用のスマホ向け攻略ツール。Next.js（App Router）＋TypeScri
 - `lib/grow.ts`：栽培の時間・売値・装備
 - `lib/items.ts`：アイテムの売値
 - `lib/content.ts`：アップデート情報とガイドの本文
+- `lib/arsenal.ts`：武器と車両
+- `lib/reference.ts`：用語集とFAQ
+- `lib/mapdata.ts`：マップの地区と建物
 
 `lib/data.ts` の中身：
 

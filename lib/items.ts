@@ -81,3 +81,20 @@ export const ITEMS: ItemRow[] = [
   { name: "Harvest Bag（アンコモン）", cat: "栽培", rarity: "uncommon", sell: 4000 },
   { name: "Grow Room", cat: "拠点", rarity: "epic", sell: 40000, note: "売値は推定" },
 ];
+
+// ノトリアティ（悪名）による売値アップ（レベル1〜5）
+export const FENCE_BONUS = [0, 0.1, 0.2, 0.35, 0.5];
+export const SMUGGLER_BONUS = [0, 0.05, 0.1, 0.15, 0.25];
+
+// どの買い手に売るかで、かかるボーナスが違う
+export function buyerOf(i: ItemRow): "fence" | "smuggler" | "none" {
+  if (i.name.startsWith("Mature Bush") || i.name.startsWith("Growing Bush")) return "smuggler";
+  if (i.cat === "特殊" || i.cat === "拠点") return "none";
+  return "fence";
+}
+
+export function priceAt(i: ItemRow, level: number) {
+  const b = buyerOf(i);
+  const bonus = b === "fence" ? FENCE_BONUS[level - 1] : b === "smuggler" ? SMUGGLER_BONUS[level - 1] : 0;
+  return Math.round(i.sell * (1 + bonus));
+}

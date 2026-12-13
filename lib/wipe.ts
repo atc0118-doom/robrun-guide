@@ -99,3 +99,21 @@ export const DAY_PLAN: Record<number, string[]> = {
     "ワイプ時の所持品・お金は没収されて刑期に換算（引き継がれるのは刑期・見た目など）",
   ],
 };
+
+// その地域で次に新しいサーバーが開く時刻（毎日決まった時刻に開く）
+export function nextOpen(region: Region, now = Date.now()) {
+  const r = REGIONS[region];
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: r.tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date(now));
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  let t = zonedToUtc(get("year"), get("month"), get("day"), r.hour, r.tz);
+  if (t <= now) {
+    const d = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + 1));
+    t = zonedToUtc(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), r.hour, r.tz);
+  }
+  return t;
+}

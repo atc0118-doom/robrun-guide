@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-12";
+export const DATA_UPDATED = "2026-12-13";
 
 export type Item = {
   id: string;
@@ -122,6 +122,9 @@ export const SOURCES = [
   { name: "Neonsect（更新履歴）", url: "https://neonsect.com/rob-run/rob-run-patch-notes-november/" },
   { name: "GAMES.GG（地区）", url: "https://games.gg/rob-run/guides/rob-run-map-every-district-looty-bay-and-key-locations/" },
   { name: "Timesaver（Looty Bay）", url: "https://timesaver.gg/blog/rob-run-map" },
+  { name: "MetaForge（武器）", url: "https://metaforge.app/rob-run/best-weapons-in-rob-run" },
+  { name: "Overgear（車両）", url: "https://overgear.com/guides/rob-run/best-cars/" },
+  { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 

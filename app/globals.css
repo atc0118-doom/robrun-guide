@@ -1100,3 +1100,165 @@ h2.section {
   outline-offset: 3px;
   cursor: crosshair;
 }
+
+/* ---------- 数字カード・トリビア・武器など ---------- */
+.statrow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.stat b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  color: #ffe1ee;
+  text-shadow: 0 0 8px var(--pink);
+}
+
+.stat.live b {
+  color: #d9fff9;
+  text-shadow: 0 0 8px var(--teal);
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  margin-right: 4px;
+  box-shadow: 0 0 6px var(--danger);
+  animation: flicker 2s infinite;
+}
+
+.trivia .answer {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  color: var(--sodium);
+  margin-top: 2px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.stats div {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 4px 0 2px;
+}
+
+.stats b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.stats span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.statbar {
+  display: grid;
+  grid-template-columns: 88px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 3px 0;
+}
+
+.statbar span {
+  color: var(--muted);
+}
+
+.statbar b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 16px;
+  text-align: right;
+}
+
+.term h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+details.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq p {
+  margin: 8px 0;
+}
+
+.qmark {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 400;
+  color: var(--pink);
+  text-shadow: 0 0 6px var(--pink);
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.hubtop.events {
+  grid-template-columns: 1fr;
+}
+
+.footlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.footlinks a {
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .statrow {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .hubtop.events {
+    grid-template-columns: 1fr 1fr;
+  }
+}

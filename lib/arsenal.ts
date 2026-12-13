@@ -1,0 +1,118 @@
+// 武器と車両のデータ（コミュニティのデータベース調べ）。アップデートで変わったらここを直す。
+
+export type WeaponType = "rifle" | "smg" | "shotgun" | "pistol";
+
+export const WEAPON_TYPES: Record<WeaponType, string> = {
+  rifle: "ライフル",
+  smg: "SMG",
+  shotgun: "ショットガン",
+  pistol: "ピストル",
+};
+
+// research = そのMkの研究費。buy = 購入価格（Black Market）。tier = 買える区域レベル（0は区域不問）
+// jail = 必要な刑期（年）。lootOnly = 拾うだけで買えない
+export type Weapon = {
+  name: string;
+  mk: number;
+  type: WeaponType;
+  dmg: number;
+  pellets?: number;
+  rpm: number;
+  mag: number;
+  research: number | null;
+  buy: number | null;
+  tier: 0 | 1 | 2 | 3 | null;
+  jail?: number;
+  req: string;
+  lootOnly?: boolean;
+};
+
+export const WEAPONS: Weapon[] = [
+  { name: "KL-545", mk: 1, type: "rifle", dmg: 15, rpm: 600, mag: 30, research: 25000, buy: 6000, tier: 1, req: "なし" },
+  { name: "KL-545", mk: 2, type: "rifle", dmg: 15, rpm: 600, mag: 30, research: 50000, buy: 6000, tier: 1, req: "KL-545 Mk1" },
+  { name: "KL-545", mk: 3, type: "rifle", dmg: 15, rpm: 600, mag: 45, research: 100000, buy: 6000, tier: 2, req: "KL-545 Mk2" },
+  { name: "STAR-H", mk: 1, type: "rifle", dmg: 21, rpm: 500, mag: 20, research: 100000, buy: 27500, tier: 2, jail: 180, req: "KL-545 Mk1" },
+  { name: "STAR-H", mk: 2, type: "rifle", dmg: 21, rpm: 500, mag: 20, research: 200000, buy: 27500, tier: 2, jail: 190, req: "STAR-H Mk1" },
+  { name: "STAR-H", mk: 3, type: "rifle", dmg: 21, rpm: 500, mag: 40, research: 400000, buy: 27500, tier: 3, jail: 200, req: "STAR-H Mk2" },
+  { name: "RC 5.56", mk: 1, type: "rifle", dmg: 16, rpm: 667, mag: 30, research: 200000, buy: 32000, tier: 2, req: "KL-545 Mk1" },
+  { name: "RC 5.56", mk: 2, type: "rifle", dmg: 16, rpm: 667, mag: 30, research: 400000, buy: 32000, tier: 2, req: "RC 5.56 Mk1" },
+  { name: "RC 5.56", mk: 3, type: "rifle", dmg: 16, rpm: 667, mag: 50, research: 800000, buy: 32000, tier: 3, req: "RC 5.56 Mk2" },
+  { name: "SR Reaper", mk: 1, type: "rifle", dmg: 17, rpm: 750, mag: 20, research: 400000, buy: 120000, tier: 3, req: "RC 5.56 Mk1" },
+  { name: "SR Reaper", mk: 2, type: "rifle", dmg: 17, rpm: 750, mag: 20, research: 800000, buy: 120000, tier: 3, req: "SR Reaper Mk1" },
+  { name: "SR Reaper", mk: 3, type: "rifle", dmg: 17, rpm: 750, mag: 40, research: 1600000, buy: 120000, tier: 3, req: "SR Reaper Mk2" },
+  { name: "DRM-14", mk: 1, type: "rifle", dmg: 34, rpm: 240, mag: 10, research: 200000, buy: 103500, tier: 3, jail: 950, req: "RC 5.56 Mk1" },
+  { name: "DRM-14", mk: 2, type: "rifle", dmg: 34, rpm: 240, mag: 10, research: 400000, buy: 103500, tier: 3, jail: 975, req: "DRM-14 Mk1" },
+  { name: "DRM-14", mk: 3, type: "rifle", dmg: 34, rpm: 240, mag: 20, research: 800000, buy: 103500, tier: 3, jail: 1000, req: "DRM-14 Mk2" },
+  { name: "LM 249", mk: 2, type: "rifle", dmg: 18, rpm: 706, mag: 200, research: null, buy: null, tier: null, req: "拾うだけ", lootOnly: true },
+  { name: "MC-10", mk: 1, type: "smg", dmg: 12, rpm: 667, mag: 20, research: 15000, buy: 3500, tier: 0, req: "なし" },
+  { name: "MC-10", mk: 2, type: "smg", dmg: 12, rpm: 667, mag: 20, research: 30000, buy: 3500, tier: 1, req: "MC-10 Mk1" },
+  { name: "MC-10", mk: 3, type: "smg", dmg: 12, rpm: 667, mag: 40, research: 60000, buy: 3500, tier: 2, req: "MC-10 Mk2" },
+  { name: "CB45", mk: 1, type: "smg", dmg: 14, rpm: 545, mag: 25, research: 15000, buy: 3780, tier: 1, jail: 15, req: "MC-10 Mk1" },
+  { name: "CB45", mk: 2, type: "smg", dmg: 14, rpm: 545, mag: 25, research: 30000, buy: 3780, tier: 1, jail: 25, req: "CB45 Mk1" },
+  { name: "CB45", mk: 3, type: "smg", dmg: 14, rpm: 545, mag: 40, research: 60000, buy: 3780, tier: 2, jail: 35, req: "CB45 Mk2" },
+  { name: "JP-7", mk: 1, type: "smg", dmg: 15, rpm: 750, mag: 25, research: 160000, buy: 29000, tier: 2, req: "MC-10 Mk1" },
+  { name: "JP-7", mk: 2, type: "smg", dmg: 15, rpm: 750, mag: 25, research: 320000, buy: 29000, tier: 2, req: "JP-7 Mk1" },
+  { name: "JP-7", mk: 3, type: "smg", dmg: 15, rpm: 750, mag: 40, research: 640000, buy: 29000, tier: 3, req: "JP-7 Mk2" },
+  { name: "AP Scalar", mk: 1, type: "smg", dmg: 14, rpm: 1000, mag: 25, research: 400000, buy: 115000, tier: 3, req: "JP-7 Mk1" },
+  { name: "AP Scalar", mk: 2, type: "smg", dmg: 14, rpm: 1000, mag: 25, research: 800000, buy: 115000, tier: 3, req: "AP Scalar Mk1" },
+  { name: "AP Scalar", mk: 3, type: "smg", dmg: 14, rpm: 1000, mag: 45, research: 1600000, buy: 115000, tier: 3, req: "AP Scalar Mk2" },
+  { name: "PDW90", mk: 1, type: "smg", dmg: 13, rpm: 857, mag: 50, research: null, buy: null, tier: null, req: "拾うだけ", lootOnly: true },
+  { name: "Harris 500", mk: 1, type: "shotgun", dmg: 9, pellets: 8, rpm: 120, mag: 5, research: 15000, buy: 3500, tier: 0, req: "なし" },
+  { name: "Harris 500", mk: 2, type: "shotgun", dmg: 9, pellets: 8, rpm: 120, mag: 5, research: 30000, buy: 3500, tier: 1, req: "Harris 500 Mk1" },
+  { name: "Harris 500", mk: 3, type: "shotgun", dmg: 9, pellets: 8, rpm: 120, mag: 7, research: 60000, buy: 3500, tier: 2, req: "Harris 500 Mk2" },
+  { name: "ORDR-12", mk: 1, type: "shotgun", dmg: 9, pellets: 8, rpm: 171, mag: 6, research: 160000, buy: 28000, tier: 2, req: "Harris 500 Mk1" },
+  { name: "ORDR-12", mk: 2, type: "shotgun", dmg: 9, pellets: 8, rpm: 171, mag: 6, research: 320000, buy: 28000, tier: 2, req: "ORDR-12 Mk1" },
+  { name: "ORDR-12", mk: 3, type: "shotgun", dmg: 9, pellets: 8, rpm: 171, mag: 8, research: 640000, buy: 28000, tier: 3, req: "ORDR-12 Mk2" },
+  { name: "TAG-12K", mk: 1, type: "shotgun", dmg: 9, pellets: 8, rpm: 240, mag: 5, research: 400000, buy: 110000, tier: 3, req: "ORDR-12 Mk1" },
+  { name: "TAG-12K", mk: 2, type: "shotgun", dmg: 9, pellets: 8, rpm: 240, mag: 5, research: 800000, buy: 110000, tier: 3, req: "TAG-12K Mk1" },
+  { name: "TAG-12K", mk: 3, type: "shotgun", dmg: 9, pellets: 8, rpm: 240, mag: 8, research: 1600000, buy: 110000, tier: 3, req: "TAG-12K Mk2" },
+  { name: "DP-9", mk: 1, type: "pistol", dmg: 18, rpm: 333, mag: 14, research: 0, buy: 300, tier: 0, req: "なし" },
+  { name: "DP-9", mk: 2, type: "pistol", dmg: 18, rpm: 333, mag: 14, research: 25000, buy: 300, tier: 1, req: "DP-9 Mk1" },
+  { name: "LBR-44", mk: 1, type: "pistol", dmg: 34, rpm: 200, mag: 6, research: 100000, buy: 20000, tier: 2, req: "DP-9 Mk1" },
+  { name: "LBR-44", mk: 2, type: "pistol", dmg: 34, rpm: 200, mag: 6, research: 200000, buy: 20000, tier: 2, req: "LBR-44 Mk1" },
+  { name: "Vulture 50", mk: 1, type: "pistol", dmg: 36, rpm: 240, mag: 7, research: 300000, buy: 50000, tier: 3, req: "LBR-44 Mk1" },
+  { name: "Vulture 50", mk: 2, type: "pistol", dmg: 36, rpm: 240, mag: 7, research: 600000, buy: 50000, tier: 3, req: "Vulture 50 Mk1" },
+];
+
+// 1秒あたりのダメージ（弾がすべて当たった場合）
+export function dps(w: Weapon) {
+  return Math.round(((w.dmg * (w.pellets ?? 1) * w.rpm) / 60) * 10) / 10;
+}
+
+export const WEAPON_NOTES = [
+  "初心者の1本目は KL-545 Mk1。研究$25,000・1丁$6,000と安く、遠くまで戦える",
+  "Mk を上げてもダメージと連射速度は同じ。増えるのは主にマガジンの弾数と、ダメージが落ちにくい距離",
+  "Mk1 の多くは街の Arms Dealer でも買えるが、Black Market の3倍の値段",
+  "ショットガンは屋内の近距離向け。遠いとほとんど当たらない",
+  "DRM-14 は刑期950年以上が必要。刑期は12月4日から1サーバー40年までしか増えない",
+];
+
+export type Car = {
+  name: string;
+  role: string;
+  speed: number;
+  accel: number;
+  handling: number;
+  trunk: number;
+  cargo: number;
+  research: number;
+  buy: number;
+  req: string;
+};
+
+export const CARS: Car[] = [
+  { name: "Fukurou Tensa", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし" },
+  { name: "Longhorn Van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし" },
+  { name: "Royal E", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa" },
+  { name: "Longhorn Titan", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—" },
+  { name: "Royal J", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan" },
+  { name: "Longhorn Wild", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—" },
+  { name: "Buletti Soltempra", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild" },
+];
+
+export const CAR_NOTES = [
+  "車を持っていないときは、Parking Terminal で無料のレンタル車を出せる",
+  "自分の車を持つには、区画に家かガレージが必要。車のキーはキーロッカーにしまう",
+  "車は研究したあと Trade Laptop で買う",
+  "持っている車もワイプ（Federal Raid）でなくなる",
+];

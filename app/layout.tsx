@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Noto_Sans_JP, Permanent_Marker, Special_Elite, Yellowtail } from "next/font/google";
 import Header from "@/components/Header";
+import FooterLinks from "@/components/FooterLinks";
 import { DATA_UPDATED, SOURCES } from "@/lib/data";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="main">{children}</main>
         <footer className="footer">
+          <FooterLinks />
           <p>
             非公式のファンツールです。開発元とは関係ありません。ROB RUNは早期アクセス中のため、数値はアップデートで変わります（データ更新日：{DATA_UPDATED}）。
           </p>

@@ -3,20 +3,41 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { KEYS, useStored } from "@/lib/useStored";
-import { EMPTY_WIPE, WipeSettings, formatJst, serverDay, splitRemaining, SERVER_DAYS } from "@/lib/wipe";
+import { EMPTY_WIPE, REGIONS, Region, WipeSettings, formatJst, nextOpen, serverDay, splitRemaining, SERVER_DAYS } from "@/lib/wipe";
 import { usePlayers } from "@/lib/usePlayers";
 import { GUIDES, NEWS } from "@/lib/content";
+import { ITEMS } from "@/lib/items";
+import { CARS, WEAPONS } from "@/lib/arsenal";
+import { TERMS } from "@/lib/reference";
+import { DATA_UPDATED } from "@/lib/data";
 
 const TOOLS = [
   { href: "/wipe", en: "CHECKOUT", ja: "ワイプの残り時間", icon: "⏱" },
   { href: "/route", en: "SHIPMENTS", ja: "解放ルートと費用", icon: "☑" },
   { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },
-  { href: "/items", en: "THE FENCE", ja: "アイテム売値", icon: "$" },
-  { href: "/map", en: "THE MAP", ja: "ピン打ちマップ", icon: "⌖" },
+  { href: "/items", en: "THE FENCE", ja: "売値＋悪名ボーナス", icon: "$" },
+  { href: "/weapons", en: "ARMORY", ja: "武器一覧", icon: "✚" },
+  { href: "/vehicles", en: "GARAGE", ja: "車両一覧", icon: "◐" },
+  { href: "/map", en: "THE MAP", ja: "手書きマップ", icon: "⌖" },
   { href: "/calc", en: "DIRTY MONEY", ja: "金策計算", icon: "¥" },
   { href: "/scout", en: "CASING", ja: "強盗の下見メモ", icon: "◎" },
+  { href: "/glossary", en: "SLANG", ja: "用語集", icon: "A" },
+  { href: "/faq", en: "FRONT DESK", ja: "よくある質問", icon: "?" },
   { href: "/players", en: "WHO'S IN", ja: "同時接続数", icon: "☺" },
 ];
+
+const TRIVIA = [
+  { q: "いちばん連射が速い武器は？", a: "AP Scalar（毎分1,000発）", href: "/weapons" },
+  { q: "悪名Lv5だと Fence の買い取りはどれだけ上がる？", a: "+50%", href: "/items" },
+  { q: "栽培の装備を全部付けると1サイクルは？", a: "1時間 → 30分", href: "/grow" },
+  { q: "最速の車は？", a: "Buletti Soltempra（$10,000,000）", href: "/vehicles" },
+  { q: "コレクションを3つそろえると？", a: "約$500,000の箱になる", href: "/guides/collections" },
+];
+
+function hms(ms: number) {
+  const r = splitRemaining(ms);
+  return `${r.d ? r.d + "D " : ""}${String(r.h).padStart(2, "0")}:${String(r.m).padStart(2, "0")}:${String(r.s).padStart(2, "0")}`;
+}
 
 export default function Home() {
   const [wipe] = useStored<WipeSettings>(KEYS.wipe, EMPTY_WIPE);
@@ -29,58 +50,82 @@ export default function Home() {
   }, []);
 
   const left = wipe.wipeAt ? wipe.wipeAt - now : null;
-  const r = splitRemaining(left ?? 0);
   const day = serverDay(wipe, now);
   const latest = NEWS[0];
+
+  const stats = [
+    { label: "今プレイ中", value: count === null ? (error ? "—" : "…") : count.toLocaleString("en-US"), href: "/players", live: true },
+    { label: "アイテム", value: String(ITEMS.length), href: "/items" },
+    { label: "武器", value: String(WEAPONS.length), href: "/weapons" },
+    { label: "車両", value: String(CARS.length), href: "/vehicles" },
+    { label: "用語", value: String(TERMS.length), href: "/glossary" },
+    { label: "データ更新", value: DATA_UPDATED.slice(5).replace("-", "/"), href: "/news" },
+  ];
 
   return (
     <>
       <h1>Welcome, Hobo</h1>
-      <p className="sub">ROB RUN の非公式 攻略ツール。ワイプ、栽培、売値、マップをひとつの宿で。</p>
+      <p className="sub">ROB RUN の非公式 攻略ツール。ワイプ、栽培、売値、武器、マップをひとつの宿で。</p>
 
-      <div className="hubtop">
-        <Link href="/wipe" className="card cardlink mini">
-          <span className="tag y">CHECKOUT</span>
-          {left !== null && left > 0 ? (
-            <>
-              <div className="minibig">
-                {r.d}D {String(r.h).padStart(2, "0")}:{String(r.m).padStart(2, "0")}
-                <small>:{String(r.s).padStart(2, "0")}</small>
-              </div>
-              <div className="muted" style={{ fontSize: 11 }}>
-                {day}/{SERVER_DAYS}日目・{formatJst(wipe.wipeAt as number)}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="minibig">--:--</div>
-              <div className="muted" style={{ fontSize: 11 }}>
-                {left !== null ? "ワイプ済み。次のサーバーを設定" : "タップして自分のサーバーを設定"}
-              </div>
-            </>
-          )}
-        </Link>
-        <Link href="/players" className="card cardlink mini">
-          <span className="tag">LIVE</span>
-          <div className="minibig teal">{count === null ? (error ? "—" : "…") : count.toLocaleString("en-US")}</div>
-          <div className="muted" style={{ fontSize: 11 }}>
-            今プレイ中（Steam）
-          </div>
-        </Link>
-
-      <Link href="/news" className="card cardlink news">
-        <span className="tag r">NEW {latest.date.replace(/-/g, ".")}</span>
-        <h2 style={{ marginBottom: 4 }}>{latest.title}</h2>
-        <p className="muted" style={{ margin: 0 }}>
-          {latest.points[0]}
-        </p>
-        <p className="accent" style={{ margin: "6px 0 0", fontSize: 13 }}>
-          アップデート情報をすべて見る →
-        </p>
-      </Link>
+      <div className="statrow">
+        {stats.map((s) => (
+          <Link key={s.label} href={s.href} className={"stat " + (s.live ? "live" : "")}>
+            <b>{s.value}</b>
+            <span>
+              {s.live && <i className="dot" />}
+              {s.label}
+            </span>
+          </Link>
+        ))}
       </div>
 
-      <h2 className="section">TOOLS</h2>
+      <div className="hubtop events">
+        <div className="card">
+          <span className="tag y">NEXT EVENTS</span>
+          <table>
+            <tbody>
+              <tr>
+                <td>
+                  <Link href="/wipe">自分のサーバーのワイプ</Link>
+                  <div className="muted" style={{ fontSize: 11 }}>
+                    {left !== null && left > 0 ? `${day}/${SERVER_DAYS}日目・${formatJst(wipe.wipeAt as number)}` : "タップして設定"}
+                  </div>
+                </td>
+                <td className="num" style={{ color: left !== null && left > 0 && left < 7200000 ? "var(--danger)" : undefined }}>
+                  {left !== null && left > 0 ? hms(left) : "--:--"}
+                </td>
+              </tr>
+              {(Object.keys(REGIONS) as Region[]).map((r) => {
+                const t = nextOpen(r, now);
+                return (
+                  <tr key={r}>
+                    <td>
+                      {REGIONS[r].label}の新サーバー
+                      <div className="muted" style={{ fontSize: 11 }}>
+                        {formatJst(t)}
+                      </div>
+                    </td>
+                    <td className="num">{hms(t - now)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <Link href="/news" className="card cardlink news">
+          <span className="tag r">NEW {latest.date.replace(/-/g, ".")}</span>
+          <h2 style={{ marginBottom: 4 }}>{latest.title}</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            {latest.points[0]}
+          </p>
+          <p className="accent" style={{ margin: "6px 0 0", fontSize: 13 }}>
+            アップデート情報をすべて見る →
+          </p>
+        </Link>
+      </div>
+
+      <h2 className="section">TOOLS & DATA</h2>
       <div className="tiles">
         {TOOLS.map((t) => (
           <Link key={t.href} href={t.href} className="tile">
@@ -91,19 +136,31 @@ export default function Home() {
         ))}
       </div>
 
+      <h2 className="section">DID YOU KNOW?</h2>
+      <div className="cols2">
+        {TRIVIA.map((t) => (
+          <Link key={t.q} href={t.href} className="card cardlink trivia">
+            <div className="muted" style={{ fontSize: 13 }}>
+              {t.q}
+            </div>
+            <div className="answer">{t.a}</div>
+          </Link>
+        ))}
+      </div>
+
       <h2 className="section">GUIDES</h2>
       <div className="cols3">
-      {GUIDES.slice(0, 3).map((g) => (
-        <Link key={g.slug} href={`/guides/${g.slug}`} className="card cardlink">
-          <span className="pill" style={{ float: "right" }}>
-            {g.tag}
-          </span>
-          <h2 style={{ marginBottom: 2 }}>{g.title}</h2>
-          <p className="muted" style={{ margin: 0 }}>
-            {g.lead}
-          </p>
-        </Link>
-      ))}
+        {GUIDES.slice(0, 3).map((g) => (
+          <Link key={g.slug} href={`/guides/${g.slug}`} className="card cardlink">
+            <span className="pill" style={{ float: "right" }}>
+              {g.tag}
+            </span>
+            <h2 style={{ marginBottom: 2 }}>{g.title}</h2>
+            <p className="muted" style={{ margin: 0 }}>
+              {g.lead}
+            </p>
+          </Link>
+        ))}
       </div>
       <p>
         <Link href="/guides">ガイドをすべて見る →</Link>
