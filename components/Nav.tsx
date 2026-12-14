@@ -12,6 +12,7 @@ export const LINKS = [
   { href: "/weapons", en: "GUNS", ja: "武器" },
   { href: "/gear", en: "GEAR", ja: "装備" },
   { href: "/vehicles", en: "CARS", ja: "車両" },
+  { href: "/base", en: "BASE", ja: "家・拠点" },
   { href: "/map", en: "MAP", ja: "マップ" },
   { href: "/guides", en: "GUIDES", ja: "ガイド" },
   { href: "/faq", en: "FAQ", ja: "質問" },

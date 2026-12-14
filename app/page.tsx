@@ -21,6 +21,7 @@ const TOOLS = [
   { href: "/specials", en: "ODD JOBS", ja: "カメラ・宝くじ・カジノ", icon: "★" },
   { href: "/vehicles", en: "GARAGE", ja: "車両一覧", icon: "◐" },
   { href: "/map", en: "THE MAP", ja: "手書きマップ", icon: "⌖" },
+  { href: "/base", en: "HOME SWEET", ja: "家・拠点のボーナス", icon: "⌂" },
   { href: "/calc", en: "DIRTY MONEY", ja: "金策計算", icon: "¥" },
   { href: "/scout", en: "CASING", ja: "強盗の下見メモ", icon: "◎" },
   { href: "/glossary", en: "SLANG", ja: "用語集", icon: "A" },

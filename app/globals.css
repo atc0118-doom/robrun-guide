@@ -1449,3 +1449,18 @@ tr.itemdetail td {
     font-size: 32px;
   }
 }
+
+.landicon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  color: #d9fff9;
+  font-size: 18px;
+  text-shadow: 0 0 6px var(--teal);
+  box-shadow: 0 0 8px rgba(63, 242, 215, 0.3);
+}

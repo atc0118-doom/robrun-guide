@@ -11,6 +11,7 @@ const ALL = [
   ["/specials", "特殊アイテム"],
   ["/vehicles", "車両"],
   ["/map", "マップ"],
+  ["/base", "家・拠点"],
   ["/calc", "金策計算"],
   ["/scout", "下見メモ"],
   ["/players", "同接数"],
