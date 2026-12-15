@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { money } from "@/lib/data";
-import { BASE_NOTES, DECODERS, FUSES, HOUSES, HOUSE_STAT_HELP, LANDMARKS, PLOT_TITLES } from "@/lib/base";
+import { BASE_NOTES, DECODERS, FUSES, HOUSES, HOUSE_STAT_HELP, LANDMARKS, OWNER_COSTS, OWNER_PERKS, OWNER_RISKS, OWNER_STEPS, PLOT_TITLES, SETTLEMENT_TITLES } from "@/lib/base";
 
 export default function BasePage() {
   const [house, setHouse] = useState(0);
@@ -15,7 +15,7 @@ export default function BasePage() {
   return (
     <>
       <h1>Home Sweet Home</h1>
-      <p className="sub">家ごとの効果、区画のレベル、近くの特別な建物でもらえるボーナス</p>
+      <p className="sub">家ごとの効果、近くの特別な建物のボーナス、区画のレベル、集落のオーナーになる方法</p>
 
       <h2 className="section">HOUSES</h2>
       <div className="cols3">
@@ -143,6 +143,85 @@ export default function BasePage() {
         <p className="muted" style={{ margin: "8px 0 0", fontSize: 12 }}>
           売却ボーナスは、住んでいる地区の Sales Center で売るときに上乗せされる。
         </p>
+      </div>
+
+      <h2 className="section">LANDLORD</h2>
+      <div className="card">
+        <span className="tag y">集落のオーナーになる</span>
+        <p style={{ margin: "0 0 8px" }}>
+          区画を借りて住むのではなく、集落（六角形のマス）をまるごと買うと「オーナー」になれる。住人から税が入る、待っているだけの収入源。
+        </p>
+        <ol className="steps">
+          {OWNER_STEPS.map((st) => (
+            <li key={st.title}>
+              <b>{st.title}</b>
+              <div className="muted" style={{ fontSize: 13 }}>
+                {st.text}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="card">
+        <span className="tag">SETTLEMENT TITLE</span>
+        <h2>集落の権利書の値段</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>権利書</th>
+              <th className="num">研究</th>
+              <th className="num">購入</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SETTLEMENT_TITLES.map((t) => (
+              <tr key={t.lv}>
+                <td>
+                  <b>{t.lv}</b> <span className="muted">（区域{t.tier}）</span>
+                  <div className="muted" style={{ fontSize: 11 }}>
+                    前提：{t.needs}
+                  </div>
+                </td>
+                <td className="num">{money(t.research)}</td>
+                <td className="num cash">{money(t.buy)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted" style={{ margin: "8px 0 0", fontSize: 12 }}>
+          何もない状態から Lv3 の集落を持つには、研究 $2,600,000 ＋ 権利書 $6,000,000 が必要。
+        </p>
+      </div>
+
+      <div className="cols3">
+        <div className="card">
+          <span className="tag y">PERKS</span>
+          <h2>オーナーの得</h2>
+          <ul className="todo">
+            {OWNER_PERKS.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="card">
+          <span className="tag">COSTS</span>
+          <h2>オーナーが払うもの</h2>
+          <ul className="todo">
+            {OWNER_COSTS.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="card">
+          <span className="tag r">RISKS</span>
+          <h2>気をつけること</h2>
+          <ul className="todo">
+            {OWNER_RISKS.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <h2 className="section">DEFENSE CALCULATOR</h2>

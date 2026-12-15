@@ -130,6 +130,8 @@ export const SOURCES = [
   { name: "RR-Wiki（家・区画・特別な建物）", url: "https://rr-wiki.com/en/guides/uchastok-i-dom-arenda-tituly-pereezd" },
   { name: "Wikily（拠点の防御）", url: "https://wikily.gg/rob-run/base-defense" },
   { name: "MetaForge（防御とデコーダー）", url: "https://metaforge.app/rob-run/base-defence-and-raiding-in-rob-run" },
+  { name: "MetaForge（集落のオーナー）", url: "https://metaforge.app/rob-run/rob-run-settlements-guide" },
+  { name: "RobRunWiki.net（集落）", url: "https://robrunwiki.net/settlements/" },
   { name: "MetaForge（アーマー・バッグ）", url: "https://metaforge.app/rob-run/best-body-armour-and-bags-in-rob-run" },
   { name: "GamingProMax（装備・薬）", url: "https://gamingpromax.com/rob-run-all-equipment-list/" },
   { name: "Wikily（アクションカメラ）", url: "https://wikily.gg/rob-run/tools/action-camera" },

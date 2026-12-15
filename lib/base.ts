@@ -64,3 +64,39 @@ export const DECODERS = [
   { rarity: "エピック", points: 3 },
   { rarity: "レジェンダリー", points: 5 },
 ];
+
+// ---------- 集落のオーナー ----------
+
+export const SETTLEMENT_TITLES = [
+  { lv: "Lv1", tier: "I", research: 100000, buy: 200000, sell: 80000, needs: "なし" },
+  { lv: "Lv2", tier: "II", research: 500000, buy: 2000000, sell: 800000, needs: "Lv1 の権利書と、区域 I に住んでいること" },
+  { lv: "Lv3", tier: "III", research: 2000000, buy: 6000000, sell: 2400000, needs: "Lv2 の権利書と、区域 II に住んでいること" },
+];
+
+export const OWNER_STEPS = [
+  { title: "空いている集落を探す", text: "ワールドマップで、持ち主のいない集落（六角形のマス）を探す。権利書を買っても場所は予約されないので、先に空きを確かめておく" },
+  { title: "権利書を研究する", text: "Shipments（H キー）の Documents の枝で、その地区と同じレベルの Settlement Title を研究する。区画を借りる Land Plot Title とは別の書類" },
+  { title: "権利書を買う", text: "Lenny's Motel か拠点のノートPCで Black Market を開き、Construction タブで買う" },
+  { title: "集落を手に入れる", text: "権利書を持ったまま、空いている集落を選んで「Buy Settlement」。その集落が自分の物になり、ほかのプレイヤーが区画を借りて住めるようになる" },
+];
+
+export const OWNER_PERKS = [
+  "自分用の区画が1つ無料。家賃（区画の権利書）なしで拠点を置ける",
+  "住人が資金洗浄したときと、ノートPCの Black Market で買い物をしたときに、その5%が税として入る",
+  "税は自動では入らない。その集落の中にある Debt Collectors' Van（取り立て屋のバン）で、自分で受け取る",
+  "受け取らずに放っておくと、それ以上たまらない。こまめに回収する",
+  "1人で持てる集落は5つまで",
+];
+
+export const OWNER_COSTS = [
+  "オーナー自身も、土地税5%と集落の購入税5%を払う",
+  "地区を支配しているクランがいると、集落の税の一部をクランに取られる（地区レベルで 8%・12%・16%）",
+  "Highlands を支配したクランのリーダー（Shadow Governor）は、州じゅうの集落から取り分を受け取る",
+];
+
+export const OWNER_RISKS = [
+  "ワイプ（7日ごと）で集落も没収される。元が取れるかは、ワイプまでの残り日数で考える",
+  "Looty Bay の外には警察がいない。集落で死ぬと装備とバッグを失い、近所のプレイヤーに襲われることもある",
+  "クラン同士で集落の取り合いになることがある",
+  "12月4日から、集落のオーナー名は本人・パーティー・クラン以外には見えない",
+];

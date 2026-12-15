@@ -1464,3 +1464,35 @@ tr.itemdetail td {
   text-shadow: 0 0 6px var(--teal);
   box-shadow: 0 0 8px rgba(63, 242, 215, 0.3);
 }
+
+ol.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+ol.steps li {
+  position: relative;
+  padding: 8px 0 8px 40px;
+  border-top: 1px dashed var(--line);
+  counter-increment: step;
+}
+
+ol.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--pink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 15px;
+  color: #ffe1ee;
+  text-shadow: 0 0 6px var(--pink);
+}
