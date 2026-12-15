@@ -144,6 +144,7 @@ export const SOURCES = [
   { name: "MetaForge（Lenny's Motel・チップ）", url: "https://metaforge.app/rob-run/lennys-motel-guide-rob-run" },
   { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
   { name: "RobRun Wiki Hub（アイテム売値）", url: "https://robrunwikihub.com/items/" },
+  { name: "Wikily（アイテム売値）", url: "https://wikily.gg/rob-run/valuables" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
