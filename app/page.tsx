@@ -16,6 +16,9 @@ const TOOLS = [
   { href: "/route", en: "SHIPMENTS", ja: "解放ルートと費用", icon: "☑" },
   { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },
   { href: "/items", en: "THE FENCE", ja: "売値＋悪名ボーナス", icon: "$" },
+  { href: "/collections", en: "COLLECTOR", ja: "コレクション34セット", icon: "❖" },
+  { href: "/cargo", en: "CARGO", ja: "積み荷の値段", icon: "▤" },
+  { href: "/keys", en: "KEY RING", ja: "鍵とカード33種", icon: "⚿" },
   { href: "/weapons", en: "ARMORY", ja: "武器一覧", icon: "✚" },
   { href: "/gear", en: "CLOSET", ja: "アーマー・バッグ・薬", icon: "▣" },
   { href: "/specials", en: "ODD JOBS", ja: "カメラ・宝くじ・カジノ", icon: "★" },
@@ -34,7 +37,7 @@ const TRIVIA = [
   { q: "悪名Lv5だと Fence の買い取りはどれだけ上がる？", a: "+50%", href: "/items" },
   { q: "栽培の装備を全部付けると1サイクルは？", a: "1時間 → 30分", href: "/grow" },
   { q: "最速の車は？", a: "Buletti Soltempra（$10,000,000）", href: "/vehicles" },
-  { q: "コレクションを3つそろえると？", a: "約$500,000の箱になる", href: "/guides/collections" },
+  { q: "コレクションを3つそろえると？", a: "セットの格で$50,000〜$500,000の箱になる", href: "/collections" },
 ];
 
 function hms(ms: number) {

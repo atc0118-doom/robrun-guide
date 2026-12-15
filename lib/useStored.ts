@@ -43,4 +43,5 @@ export const KEYS = {
   map: "rr.map",
   mapImage: "rr.mapImage",
   handpins: "rr.handpins",
+  collect: "rr.collect",
 };

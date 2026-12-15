@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-14";
+export const DATA_UPDATED = "2026-12-15";
 
 export type Item = {
   id: string;
@@ -115,6 +115,11 @@ export const GOALS = [
 export const METHODS = ["店舗強盗", "銀行強盗", "カーゴ", "ゴミ箱漁り", "栽培", "警察", "その他"];
 
 export const SOURCES = [
+  { name: "GAMES.GG（コレクション全セット）", url: "https://games.gg/rob-run/guides/rob-run-collection-table-list-every-set-item-and-crate-payout/" },
+  { name: "Wikily（コレクションテーブル）", url: "https://wikily.gg/rob-run/collections/unique" },
+  { name: "MetaForge（カーゴ）", url: "https://metaforge.app/rob-run/cargo" },
+  { name: "U4GM（鍵とカード）", url: "https://www.u4gm.com/rob-run/blog-rob-run-all-keys-guide-locations-uses-and-how-to-get-them" },
+  { name: "PlayNews（カーゴの集め方）", url: "https://www.playnews.gg/en/guides/rob-run-cargo-how-to-get-cargo-and-sell-it-to-smugglers" },
   { name: "Rob Run Wiki", url: "https://robrun-wiki.com/ja/" },
   { name: "Gamerch", url: "https://gamerch.com/rubrun/" },
   { name: "Wikily", url: "https://wikily.gg/rob-run/weed-farm-calculator" },
