@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-15";
+export const DATA_UPDATED = "2026-12-16";
 
 export type Item = {
   id: string;
@@ -145,6 +145,7 @@ export const SOURCES = [
   { name: "Timesaver（悪名）", url: "https://timesaver.gg/blog/rob-run-notoriety" },
   { name: "RobRun Wiki Hub（アイテム売値）", url: "https://robrunwikihub.com/items/" },
   { name: "Wikily（アイテム売値）", url: "https://wikily.gg/rob-run/valuables" },
+  { name: "ROB RUN Wiki（アイテム一覧）", url: "https://robrunwiki.com/en/items/" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
