@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import WorldMap from "@/components/WorldMap";
-import CityMap from "@/components/CityMap";
+import LootyBayMap from "@/components/LootyBayMap";
 import PinMap from "@/components/PinMap";
 
 const TABS = [
@@ -27,7 +27,7 @@ export default function MapPage() {
         ))}
       </div>
       {tab === "world" && <WorldMap />}
-      {tab === "city" && <CityMap />}
+      {tab === "city" && <LootyBayMap />}
       {tab === "mine" && <PinMap />}
     </>
   );
