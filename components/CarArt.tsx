@@ -5,9 +5,9 @@ type Shape = { body: string; win: string; wheels: [number, number]; r: number; e
 
 const SHAPES: Record<Exclude<BodyType, "heli">, Shape> = {
   hatchback: {
-    body: "M26,80 L26,46 Q26,38 34,36 L56,32 L118,32 Q126,32 132,38 L150,52 L198,56 Q208,58 208,68 L208,80 Z",
-    win: "M36,41 L57,36 L84,36 L84,50 L36,50 Z M90,36 L116,36 Q122,36 127,40 L139,50 L90,50 Z",
-    wheels: [62, 176],
+    body: "M52,80 L52,46 Q52,38 60,36 L76,32 L118,32 Q126,32 132,38 L148,52 L178,56 Q186,58 186,68 L186,80 Z",
+    win: "M61,41 L77,36 L95,36 L95,50 L61,50 Z M101,36 L116,36 Q122,36 127,40 L138,50 L101,50 Z",
+    wheels: [78, 162],
     r: 13,
   },
   compact: {
