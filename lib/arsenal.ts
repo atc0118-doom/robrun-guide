@@ -94,6 +94,7 @@ export type Car = {
   name: string;
   body?: BodyType;
   role: string;
+  kmh: number; // 改造なしの最高速
   speed: number;
   accel: number;
   handling: number;
@@ -107,22 +108,23 @@ export type Car = {
 };
 
 export const CARS: Car[] = [
-  { name: "Fukurou Tensa", body: "compact", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし", bagSlots: 1, rackSlots: 1 },
-  { name: "Longhorn Van", body: "van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし", bagSlots: 2, rackSlots: 3 },
-  { name: "Royal E", body: "sedan", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa", bagSlots: 1, rackSlots: 1 },
-  { name: "Longhorn Titan", body: "pickup", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—", bagSlots: 2, rackSlots: 1 },
-  { name: "Royal J", body: "suv", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan", bagSlots: 3, rackSlots: 2 },
-  { name: "Longhorn Wild", body: "muscle", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—", bagSlots: 1, rackSlots: 1 },
-  { name: "Buletti Soltempra", body: "supercar", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild", bagSlots: 1, rackSlots: 0 },
+  { name: "Fukurou Tensa", body: "compact", role: "安い最初の1台", kmh: 84, speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Van", body: "van", role: "荷物が多く積める", kmh: 76, speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし", bagSlots: 2, rackSlots: 3 },
+  { name: "Royal E", body: "sedan", role: "街乗りのバランス型", kmh: 91, speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Titan", body: "pickup", role: "カーゴ運び", kmh: 88, speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—", bagSlots: 2, rackSlots: 1 },
+  { name: "Royal J", body: "suv", role: "なんでもこなす", kmh: 90, speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan", bagSlots: 3, rackSlots: 2 },
+  { name: "Longhorn Wild", body: "muscle", role: "速いが曲がりにくい", kmh: 106, speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—", bagSlots: 1, rackSlots: 1 },
+  { name: "Buletti Soltempra", body: "supercar", role: "最速の逃走車", kmh: 115, speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild", bagSlots: 1, rackSlots: 0 },
 ];
 
 export const RENTAL = {
   name: "Fukurou Spark",
   body: "hatchback" as BodyType,
+  kmh: 76,
   where: "いちばん近い Parking Terminal",
   price: "無料",
   rules: [
-    "性能：最高速 76km/h、2人乗り、トランク12マス（6マス×2段）、カーゴ枠1。Fukurou Tensa（最高速 84km/h・4人乗り）より遅くて狭い",
+    "性能：最高速 76km/h、2人乗り、トランク12マス（6マス×2段）、カーゴ枠1。いちばん安い Fukurou Tensa（84km/h）より少し遅い",
     "自分の車（使える車）を持っていないときだけ借りられる",
     "チュートリアルでは Lenny's Motel で借りる流れになっている",
     "改造（アップグレード）はできない。改造できるのは自分の車だけ",

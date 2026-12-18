@@ -4,17 +4,27 @@ import { CARS, CAR_NOTES, CAR_PARTS, CUSTOM_NOTES, OTHER_VEHICLES, PART_GROUPS, 
 
 export const metadata = { title: "車両一覧 | ROB RUN 攻略ツール（非公式）" };
 
-function Bar({ v, label }: { v: number; label: string }) {
+function Bar({ v, max = 100, label, text }: { v: number; max?: number; label: string; text: string }) {
   return (
-    <div className="statbar">
+    <div className="statbar" style={{ gridTemplateColumns: "88px 1fr 76px" }}>
       <span>{label}</span>
       <div className="bar">
-        <div style={{ width: `${v}%` }} />
+        <div style={{ width: `${Math.round((v / max) * 100)}%` }} />
       </div>
-      <b>{v}</b>
+      <b style={{ fontSize: 14 }}>{text}</b>
     </div>
   );
 }
+
+// 加速・ハンドリングの目安（100点満点の数字を言葉にする）
+function grade(v: number) {
+  if (v >= 80) return "とても良い";
+  if (v >= 60) return "良い";
+  if (v >= 40) return "ふつう";
+  return "悪い";
+}
+
+const TOP_KMH = Math.max(...CARS.map((c) => c.kmh));
 
 export default function VehiclesPage() {
   return (
@@ -45,6 +55,9 @@ export default function VehiclesPage() {
       </div>
 
       <h2 className="section">FOR SALE</h2>
+      <p className="muted" style={{ marginTop: -4 }}>
+        最高速は改造なしの時速。加速とハンドリングは車どうしを比べるための目安で、「悪い・ふつう・良い・とても良い」の4段階で表しています。トランクは1段6マスで、改造（Trunk Bags など）で増やせます。
+      </p>
       <div className="cols2">
         {[...CARS]
           .sort((a, b) => a.buy - b.buy)
@@ -58,16 +71,23 @@ export default function VehiclesPage() {
                   {bodyLabel(c.body)}
                 </div>
               )}
-              <Bar v={c.speed} label="最高速" />
-              <Bar v={c.accel} label="加速" />
-              <Bar v={c.handling} label="ハンドリング" />
+              <Bar v={c.kmh} max={TOP_KMH} label="最高速" text={`${c.kmh}km/h`} />
+              <div className="muted" style={{ fontSize: 11, textAlign: "right", marginTop: -2 }}>
+                レンタカーより{c.kmh - RENTAL.kmh > 0 ? `+${c.kmh - RENTAL.kmh}km/h 速い` : "速くない（同じ）"}
+              </div>
+              <Bar v={c.accel} label="加速" text={grade(c.accel)} />
+              <Bar v={c.handling} label="ハンドリング" text={grade(c.handling)} />
               <table style={{ marginTop: 6 }}>
                 <tbody>
                   <tr>
-                    <td className="muted">トランク / カーゴ枠</td>
+                    <td className="muted">トランク</td>
                     <td className="num">
-                      {c.trunk}段 / {c.cargo}枠
+                      {c.trunk * 6}マス（6マス×{c.trunk}段）
                     </td>
+                  </tr>
+                  <tr>
+                    <td className="muted">カーゴ（箱）を積める数</td>
+                    <td className="num">{c.cargo === 0 ? "積めない" : `${c.cargo}個`}</td>
                   </tr>
                   <tr>
                     <td className="muted">拡張パーツの枠</td>
