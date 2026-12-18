@@ -5,6 +5,16 @@ export type NewsItem = { date: string; title: string; points: string[] };
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-18",
+    title: "Steam アワード2026の決勝に残る",
+    points: [
+      "ROB RUN が Steam アワード2026「Defies Description（説明不能）」部門のファイナリストに選ばれた（プレイヤーの推薦による）",
+      "投票は Steam アワードのページでこの部門を開き、ROB RUN を選んで確定する",
+      "投票の締め切りは1月2日 18:00 GMT（日本時間 1月3日 3:00）",
+      "ゲーム内容の変更は告知されていない",
+    ],
+  },
+  {
     date: "2026-12-11",
     title: "ホットフィックス：混合モードの警官が4人に戻る",
     points: [
