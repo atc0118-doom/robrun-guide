@@ -87,8 +87,12 @@ export const WEAPON_NOTES = [
   "DRM-14 は刑期950年以上が必要。刑期は12月4日から1サーバー40年までしか増えない",
 ];
 
+// 車体の形（イラスト用）。コミュニティで言われている見た目のタイプ
+export type BodyType = "compact" | "sedan" | "van" | "pickup" | "suv" | "muscle" | "supercar" | "heli" | "police";
+
 export type Car = {
   name: string;
+  body?: BodyType;
   role: string;
   speed: number;
   accel: number;
@@ -103,13 +107,13 @@ export type Car = {
 };
 
 export const CARS: Car[] = [
-  { name: "Fukurou Tensa", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし", bagSlots: 1, rackSlots: 1 },
-  { name: "Longhorn Van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし", bagSlots: 2, rackSlots: 3 },
-  { name: "Royal E", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa", bagSlots: 1, rackSlots: 1 },
-  { name: "Longhorn Titan", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—", bagSlots: 2, rackSlots: 1 },
-  { name: "Royal J", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan", bagSlots: 3, rackSlots: 2 },
-  { name: "Longhorn Wild", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—", bagSlots: 1, rackSlots: 1 },
-  { name: "Buletti Soltempra", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild", bagSlots: 1, rackSlots: 0 },
+  { name: "Fukurou Tensa", body: "compact", role: "安い最初の1台", speed: 30, accel: 40, handling: 30, trunk: 2, cargo: 1, research: 50000, buy: 200000, req: "なし", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Van", body: "van", role: "荷物が多く積める", speed: 30, accel: 20, handling: 30, trunk: 8, cargo: 6, research: 50000, buy: 180000, req: "なし", bagSlots: 2, rackSlots: 3 },
+  { name: "Royal E", body: "sedan", role: "街乗りのバランス型", speed: 62, accel: 70, handling: 50, trunk: 3, cargo: 2, research: 200000, buy: 1000000, req: "Fukurou Tensa", bagSlots: 1, rackSlots: 1 },
+  { name: "Longhorn Titan", body: "pickup", role: "カーゴ運び", speed: 55, accel: 45, handling: 60, trunk: 6, cargo: 6, research: 200000, buy: 900000, req: "—", bagSlots: 2, rackSlots: 1 },
+  { name: "Royal J", body: "suv", role: "なんでもこなす", speed: 65, accel: 85, handling: 60, trunk: 6, cargo: 4, research: 500000, buy: 4000000, req: "Longhorn Titan", bagSlots: 3, rackSlots: 2 },
+  { name: "Longhorn Wild", body: "muscle", role: "速いが曲がりにくい", speed: 75, accel: 90, handling: 20, trunk: 3, cargo: 1, research: 500000, buy: 4500000, req: "—", bagSlots: 1, rackSlots: 1 },
+  { name: "Buletti Soltempra", body: "supercar", role: "最速の逃走車", speed: 90, accel: 95, handling: 40, trunk: 2, cargo: 0, research: 2000000, buy: 10000000, req: "Longhorn Wild", bagSlots: 1, rackSlots: 0 },
 ];
 
 export const RENTAL = {
@@ -125,11 +129,12 @@ export const RENTAL = {
   ],
 };
 
-export type OtherVehicle = { name: string; kind: string; price: string; rules: string[] };
+export type OtherVehicle = { name: string; body?: BodyType; kind: string; price: string; rules: string[] };
 
 export const OTHER_VEHICLES: OtherVehicle[] = [
   {
     name: "Romanov R8",
+    body: "heli",
     kind: "ヘリコプター（エキゾチック）",
     price: "キー $10,000,000・研究 $2,000,000",
     rules: [
@@ -139,6 +144,7 @@ export const OTHER_VEHICLES: OtherVehicle[] = [
   },
   {
     name: "パトカー",
+    body: "police",
     kind: "警官専用",
     price: "買えない",
     rules: ["警官として出勤すると、Looty Bay の警察署でそのシフトの間だけ支給される"],

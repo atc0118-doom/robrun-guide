@@ -1496,3 +1496,13 @@ ol.steps li::before {
   color: #ffe1ee;
   text-shadow: 0 0 6px var(--pink);
 }
+
+/* ---------- 車両のイラスト ---------- */
+.carart {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 8px auto 4px;
+  filter: drop-shadow(0 0 6px rgba(255, 61, 139, 0.35));
+}

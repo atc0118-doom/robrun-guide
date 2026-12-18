@@ -1,4 +1,5 @@
 import { money } from "@/lib/data";
+import CarArt, { bodyLabel } from "@/components/CarArt";
 import { CARS, CAR_NOTES, CAR_PARTS, CUSTOM_NOTES, OTHER_VEHICLES, PART_GROUPS, CarPart, RENTAL } from "@/lib/arsenal";
 
 export const metadata = { title: "車両一覧 | ROB RUN 攻略ツール（非公式）" };
@@ -49,7 +50,13 @@ export default function VehiclesPage() {
           .map((c) => (
             <div className="card" key={c.name}>
               <span className="tag">{c.role}</span>
-              <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", marginBottom: 6 }}>{c.name}</h2>
+              {c.body && <CarArt body={c.body} />}
+              <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", marginBottom: 0 }}>{c.name}</h2>
+              {c.body && (
+                <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>
+                  {bodyLabel(c.body)}
+                </div>
+              )}
               <Bar v={c.speed} label="最高速" />
               <Bar v={c.accel} label="加速" />
               <Bar v={c.handling} label="ハンドリング" />
@@ -131,6 +138,7 @@ export default function VehiclesPage() {
         {OTHER_VEHICLES.map((v) => (
           <div className="card" key={v.name}>
             <span className="tag">{v.kind}</span>
+            {v.body && <CarArt body={v.body} />}
             <h2 style={{ fontFamily: "var(--display)", fontWeight: 400, fontSize: 26, letterSpacing: "0.04em", marginBottom: 2 }}>{v.name}</h2>
             <div className="cash" style={{ fontSize: 13 }}>
               {v.price}
