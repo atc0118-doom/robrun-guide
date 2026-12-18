@@ -4,6 +4,12 @@ import type { BodyType } from "@/lib/arsenal";
 type Shape = { body: string; win: string; wheels: [number, number]; r: number; extra?: string };
 
 const SHAPES: Record<Exclude<BodyType, "heli">, Shape> = {
+  hatchback: {
+    body: "M26,80 L26,46 Q26,38 34,36 L56,32 L118,32 Q126,32 132,38 L150,52 L198,56 Q208,58 208,68 L208,80 Z",
+    win: "M36,41 L57,36 L84,36 L84,50 L36,50 Z M90,36 L116,36 Q122,36 127,40 L139,50 L90,50 Z",
+    wheels: [62, 176],
+    r: 13,
+  },
   compact: {
     body: "M30,80 L30,66 Q32,58 44,56 L74,52 L98,36 Q104,32 112,32 L146,32 Q156,32 162,38 L180,52 L202,56 Q212,58 212,68 L212,80 Z",
     win: "M80,52 L101,38 Q105,35 112,35 L144,35 Q151,35 156,40 L170,52 Z",
@@ -56,6 +62,7 @@ const SHAPES: Record<Exclude<BodyType, "heli">, Shape> = {
 };
 
 const LABEL: Record<BodyType, string> = {
+  hatchback: "ハッチバック",
   compact: "コンパクトセダン",
   sedan: "セダン",
   police: "パトカー",

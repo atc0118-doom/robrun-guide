@@ -88,7 +88,7 @@ export const WEAPON_NOTES = [
 ];
 
 // 車体の形（イラスト用）。コミュニティで言われている見た目のタイプ
-export type BodyType = "compact" | "sedan" | "van" | "pickup" | "suv" | "muscle" | "supercar" | "heli" | "police";
+export type BodyType = "hatchback" | "compact" | "sedan" | "van" | "pickup" | "suv" | "muscle" | "supercar" | "heli" | "police";
 
 export type Car = {
   name: string;
@@ -118,6 +118,7 @@ export const CARS: Car[] = [
 
 export const RENTAL = {
   name: "Fukurou Spark",
+  body: "hatchback" as BodyType,
   where: "いちばん近い Parking Terminal",
   price: "無料",
   rules: [

@@ -35,7 +35,8 @@ export default function VehiclesPage() {
             FREE
           </span>
         </div>
-        <div className="muted">借りる場所：{RENTAL.where}</div>
+        <CarArt body={RENTAL.body} color="var(--sodium)" />
+        <div className="muted">{bodyLabel(RENTAL.body)}・借りる場所：{RENTAL.where}</div>
         <ul className="todo" style={{ marginTop: 8 }}>
           {RENTAL.rules.map((r) => (
             <li key={r}>{r}</li>
