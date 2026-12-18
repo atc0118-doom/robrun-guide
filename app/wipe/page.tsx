@@ -12,6 +12,8 @@ import {
   formatJst,
   fromOpenDate,
   fromRemaining,
+  liveServers,
+  nextOpen,
   serverDay,
   splitRemaining,
 } from "@/lib/wipe";
@@ -32,6 +34,7 @@ export default function TimerPage() {
   const [rh, setRh] = useState(0);
   const [rm, setRm] = useState(0);
   const [editing, setEditing] = useState(false);
+  const [listRegion, setListRegion] = useState<Region>("eu");
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -172,6 +175,63 @@ export default function TimerPage() {
           </ul>
         </div>
       )}
+
+      <div className="card">
+        <span className="tag y">ALL SERVERS</span>
+        <h2>各サーバーの残り時間</h2>
+        <p className="muted">
+          毎日1台ずつ新しいサーバーが開くので、今動いているのは地域ごとに7台。ワイプが近い順です。新しく始めるなら残りが長いサーバー、ワイプ直前に入るのは損です。
+        </p>
+        <div className="tabs">
+          {(Object.keys(REGIONS) as Region[]).map((k) => (
+            <button key={k} className={listRegion === k ? "on" : ""} onClick={() => setListRegion(k)}>
+              {REGIONS[k].label}
+            </button>
+          ))}
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>開始</th>
+              <th>ワイプ（日本時間）</th>
+              <th className="num">残り</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {loaded && liveServers(listRegion, now).map((s) => {
+              const sr = splitRemaining(s.wipeAt - now);
+              const near = s.wipeAt - now < 2 * 3600000;
+              const mine = wipe.wipeAt === s.wipeAt;
+              return (
+                <tr key={s.openAt}>
+                  <td>
+                    {s.date.slice(5).replace("-", "/")}
+                    <br />
+                    <small className="muted">{s.day}日目</small>
+                  </td>
+                  <td>{formatJst(s.wipeAt)}</td>
+                  <td className="num" style={near ? { color: "var(--danger)" } : undefined}>
+                    {sr.d}日 {String(sr.h).padStart(2, "0")}:{String(sr.m).padStart(2, "0")}
+                  </td>
+                  <td>
+                    {mine ? (
+                      <small className="muted">設定中</small>
+                    ) : (
+                      <button className="ghost small" onClick={() => save(fromOpenDate(listRegion, s.date))}>
+                        これにする
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="muted" style={{ marginTop: 10, marginBottom: 0 }}>
+          {loaded && <>次の新サーバー：{formatJst(nextOpen(listRegion, now))}（日本時間）。</>}混雑日に臨時で開くサーバーはこの一覧に出ません。自分のサーバーはゲーム内タイマーを優先してください。
+        </p>
+      </div>
 
       <div className="card">
         <span className="tag">CONFISCATED</span>

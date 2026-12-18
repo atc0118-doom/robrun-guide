@@ -117,3 +117,29 @@ export function nextOpen(region: Region, now = Date.now()) {
   }
   return t;
 }
+
+// 今その地域で動いているサーバー（毎日1台ずつ開く前提で、直近7日ぶん）。ワイプが近い順。
+// 混雑日に臨時で開くサーバーは含まれない。
+export type LiveServer = { openAt: number; wipeAt: number; day: number; date: string };
+
+export function liveServers(region: Region, now = Date.now()): LiveServer[] {
+  const r = REGIONS[region];
+  const latest = nextOpen(region, now) - DAY_MS; // いちばん最近に開いたサーバー
+  const list: LiveServer[] = [];
+  for (let i = SERVER_DAYS - 1; i >= 0; i--) {
+    const openAt = latest - i * DAY_MS;
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: r.tz,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date(openAt + 3600000)); // 夏時間のずれで日付が変わらないよう1時間足して見る
+    list.push({
+      openAt,
+      wipeAt: openAt + SERVER_DAYS * DAY_MS,
+      day: Math.min(Math.floor((now - openAt) / DAY_MS) + 1, SERVER_DAYS),
+      date: parts,
+    });
+  }
+  return list;
+}
