@@ -146,6 +146,8 @@ export const SOURCES = [
   { name: "RobRun Wiki Hub（アイテム売値）", url: "https://robrunwikihub.com/items/" },
   { name: "Wikily（アイテム売値）", url: "https://wikily.gg/rob-run/valuables" },
   { name: "ROB RUN Wiki（アイテム一覧）", url: "https://robrunwiki.com/en/items/" },
+  { name: "AllThings.How（更新履歴）", url: "https://allthings.how/rob-run-patch-notes/" },
+  { name: "Timesaver（立ち退き権）", url: "https://timesaver.gg/blog/rob-run-eviction-right" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
