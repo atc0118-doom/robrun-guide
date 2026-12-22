@@ -15,6 +15,7 @@ import SearchBox from "@/components/SearchBox";
 
 const TOOLS = [
   { href: "/heists", en: "HIT LIST", ja: "強盗先28か所", icon: "✦" },
+  { href: "/plan", en: "GAME PLAN", ja: "作戦ルートと40分タイマー", icon: "➤" },
   { href: "/wipe", en: "CHECKOUT", ja: "ワイプの残り時間", icon: "⏱" },
   { href: "/route", en: "SHIPMENTS", ja: "解放ルートと費用", icon: "☑" },
   { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },

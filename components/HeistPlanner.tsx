@@ -5,12 +5,14 @@ import { Fragment, useState } from "react";
 import { money } from "@/lib/data";
 import { HEISTS, HEIST_AREAS, Heist, TOOLS, ToolId, missingTools, openTime } from "@/lib/heists";
 import { FENCE_BONUS } from "@/lib/items";
-import { KEYS, useStored } from "@/lib/useStored";
+import { EMPTY_PLAN, Plan, addStop } from "@/lib/plan";
+import { KEYS, newId, useStored } from "@/lib/useStored";
 
 type Sort = "fixed" | "find" | "time";
 
 export default function HeistPlanner() {
   const [have, setHave] = useStored<Partial<Record<ToolId, boolean>>>(KEYS.tools, {});
+  const [plan, setPlan] = useStored<Plan>(KEYS.plan, EMPTY_PLAN);
   const [area, setArea] = useState("all");
   const [ready, setReady] = useState(false);
   const [sort, setSort] = useState<Sort>("fixed");
@@ -140,6 +142,14 @@ export default function HeistPlanner() {
                             ))}
                           </ul>
                         )}
+                        <div className="row" style={{ marginTop: 10 }}>
+                          <button className="ghost" onClick={() => setPlan(addStop(plan, h, newId()))}>
+                            ＋ 作戦に追加
+                          </button>
+                          {plan.stops.some((s) => s.id === h.id) && (
+                            <Link href="/plan">作戦ルートを見る（{plan.stops.length}か所）→</Link>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   )}

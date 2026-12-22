@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 export const LINKS = [
   { href: "/", en: "HOME", ja: "トップ" },
   { href: "/heists", en: "HEISTS", ja: "強盗先" },
+  { href: "/plan", en: "PLAN", ja: "作戦" },
   { href: "/wipe", en: "CHECKOUT", ja: "ワイプ" },
   { href: "/route", en: "SHIPMENTS", ja: "解放ルート" },
   { href: "/grow", en: "GROW", ja: "栽培" },

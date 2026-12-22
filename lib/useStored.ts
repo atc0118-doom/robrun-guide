@@ -45,4 +45,6 @@ export const KEYS = {
   handpins: "rr.handpins",
   collect: "rr.collect",
   tools: "rr.tools",
+  plan: "rr.plan",
+  raid: "rr.raid",
 };
