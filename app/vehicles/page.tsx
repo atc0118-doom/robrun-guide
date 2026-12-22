@@ -2,7 +2,7 @@ import { money } from "@/lib/data";
 import CarArt, { bodyLabel } from "@/components/CarArt";
 import { CARS, CAR_NOTES, CAR_PARTS, CUSTOM_NOTES, OTHER_VEHICLES, PART_GROUPS, CarPart, RENTAL } from "@/lib/arsenal";
 
-export const metadata = { title: "車両一覧 | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "車両一覧" };
 
 function Bar({ v, max = 100, label, text }: { v: number; max?: number; label: string; text: string }) {
   return (

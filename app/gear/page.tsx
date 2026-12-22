@@ -1,7 +1,7 @@
 import GearTable from "@/components/GearTable";
 import { ARMORS, BAGS, GEAR_NOTES, MEDS, PLATES, POUCHES } from "@/lib/gear";
 
-export const metadata = { title: "装備 | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "装備" };
 
 export default function GearPage() {
   return (

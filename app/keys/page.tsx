@@ -2,7 +2,7 @@ import { money } from "@/lib/data";
 import { RARITY } from "@/lib/items";
 import { ID_CARDS, KEYCARDS, KEY_RULES, KeyRow, ROOM_KEYS, SAFE_KEYS } from "@/lib/loot";
 
-export const metadata = { title: "鍵とカード | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "鍵とカード" };
 
 function KeyTable({ rows, showRarity }: { rows: KeyRow[]; showRarity?: boolean }) {
   return (

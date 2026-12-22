@@ -40,7 +40,7 @@ export type ItemRow = {
 };
 
 export const ITEMS: ItemRow[] = [
-  { name: "BIG EGG #53", cat: "宝飾品", rarity: "exotic", sell: 550000, note: "超高額。見つけたら最優先で持ち帰る", size: [2, 2], where: "美術館（Parkside）", desc: "宝石で飾られた卵の置物。2×2と大きいが、1つで最高額" },
+  { name: "BIG EGG #53", cat: "宝飾品", rarity: "exotic", sell: 550000, note: "超高額。見つけたら最優先で持ち帰る", size: [2, 2], where: "美術館（Palmside）", desc: "宝石で飾られた卵の置物。2×2と大きいが、1つで最高額" },
   { name: "WISH Ring", cat: "宝飾品", rarity: "exotic", sell: 320616, note: "1マスで超高額。宝石の陳列から出る", size: [1, 1], desc: "1マスに収まる指輪で、1マスあたりの価値はゲーム内トップクラス" },
   { name: "Golden Disc", cat: "コレクション", rarity: "exotic", sell: 318180, note: "美術品・骨董のスポットから出る", size: [2, 1], desc: "額に入った金のレコード" },
   { name: "Harley Wanger Card", cat: "コレクション", rarity: "exotic", sell: 217320, size: [1, 1], desc: "選手カード。1マスで20万ドル超え" },
@@ -129,7 +129,7 @@ export const ITEMS: ItemRow[] = [
   { name: "Eclipse Bottle", cat: "酒・タバコ", rarity: "epic", sell: 5116, size: [1, 2], stack: 3, desc: "酒のボトル（エピック）" },
   { name: "DIGITAL SOUL Comic Book", cat: "コレクション", rarity: "epic", sell: 5106, size: [2, 1], stack: 3, where: "貴族の邸宅・高級コテージ（Loraine Hills）など", desc: "漫画本" },
   { name: "CollectiToy #3 Figure", cat: "コレクション", rarity: "epic", sell: 4986, size: [1, 2], stack: 3, desc: "シリーズもののフィギュア（3番）" },
-  { name: "Deity Statue", cat: "コレクション", rarity: "epic", sell: 4300, size: [1, 2], stack: 3, where: "美術館（Parkside）", desc: "神様の像" },
+  { name: "Deity Statue", cat: "コレクション", rarity: "epic", sell: 4300, size: [1, 2], stack: 3, where: "美術館（Palmside）", desc: "神様の像" },
   { name: "CollectiToy #4 Figure", cat: "コレクション", rarity: "epic", sell: 4196, size: [1, 2], stack: 3, desc: "シリーズもののフィギュア（4番）" },
   { name: "Dashcam", cat: "車パーツ", rarity: "epic", sell: 3520, size: [1, 1], stack: 3, desc: "ドライブレコーダー（エピック）" },
   { name: "CIRCUM 360 Camera", cat: "電子機器", rarity: "epic", sell: 2496, size: [1, 1], stack: 3, desc: "全方位を撮れるカメラ" },
@@ -233,7 +233,7 @@ export const ITEMS: ItemRow[] = [
   { name: "Fluffy Handcuffs", cat: "雑貨", rarity: "epic", sell: 5776, size: [2, 1], stack: 3, desc: "ふわふわの手錠" },
   { name: "VELVET RIOT Magazine", cat: "コレクション", rarity: "epic", sell: 4766, size: [2, 1], stack: 3, where: "コテージ3号（Loraine Hills）", desc: "雑誌（エピック）" },
   { name: "Jack", cat: "車パーツ", rarity: "epic", sell: 4750, size: [2, 1], stack: 3, desc: "車を持ち上げるジャッキ" },
-  { name: "Golden Cat Statue", cat: "コレクション", rarity: "epic", sell: 4666, size: [1, 2], stack: 3, where: "美術館（Parkside）", desc: "金色の猫の置物" },
+  { name: "Golden Cat Statue", cat: "コレクション", rarity: "epic", sell: 4666, size: [1, 2], stack: 3, where: "美術館（Palmside）", desc: "金色の猫の置物" },
   { name: "MAFFI Necklace", cat: "宝飾品", rarity: "epic", sell: 4620, size: [1, 1], stack: 3, desc: "ネックレス（エピック）" },
   { name: "LUX Condoms", cat: "雑貨", rarity: "epic", sell: 3566, size: [1, 1], stack: 3, where: "ストリップクラブ（サニービーチ）", desc: "高めの日用品" },
   { name: "Thermal Imager", cat: "ギア", rarity: "epic", sell: 3360, size: [1, 1], stack: 3, desc: "熱を見るカメラ" },

@@ -1,6 +1,6 @@
 import { DATA_UPDATED, SOURCES } from "@/lib/data";
 
-export const metadata = { title: "データについて | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "データについて" };
 
 export default function AboutPage() {
   return (

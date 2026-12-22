@@ -1505,3 +1505,99 @@ ol.steps li::before {
   height: auto;
   margin: 8px auto 4px;
 }
+
+/* ---------- 強盗先・検索・次の一手 ---------- */
+.heistrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 4px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.heistrow small {
+  display: block;
+  font-size: 12px;
+}
+
+.heistrow .cash {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.heistrow small.muted,
+.heistrow small:not([class]) {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bigprize {
+  font-family: var(--display), "Noto Sans JP", sans-serif;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--cash);
+}
+
+.hit {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.hit .pill {
+  flex: none;
+  margin-top: 3px;
+}
+
+.hitbody {
+  flex: 1;
+  min-width: 0;
+}
+
+.hitbody b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.hitbody small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--muted);
+}
+
+.nmtitle {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.cta {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: #1d0610;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}

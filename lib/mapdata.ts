@@ -68,7 +68,7 @@ export const CITY: CityArea[] = [
     color: "#3ff2d7",
     ink: "#2a8a6f",
     buildings: [
-      { name: "Grand Hotel", ja: "グランドホテル", kind: "hotel", note: "街でいちばん格式の高いホテル。Lambo（ランボ）強盗の舞台" },
+      { name: "Grand Hotel", ja: "グランドホテル", kind: "hotel", note: "街でいちばん格式の高いホテル。展示車（Buletti）を盗む大仕事の舞台" },
       { name: "Reef Hotel", ja: "リーフホテル", kind: "hotel", note: "専用の鍵で開く鍵付きの部屋がある" },
       { name: "Seasons Hotel", ja: "シーズンズホテル", kind: "hotel" },
       { name: "Strip Club", ja: "ストリップクラブ", kind: "club" },
@@ -98,8 +98,8 @@ export const CITY: CityArea[] = [
   },
   {
     id: "parkside",
-    name: "Parkside",
-    ja: "パークサイド",
+    name: "Palmside",
+    ja: "パームサイド",
     where: "警察署と美術館がある地区",
     confirmed: false,
     rect: [160, 110, 80, 160],

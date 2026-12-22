@@ -2,7 +2,7 @@ import Link from "next/link";
 import { money } from "@/lib/data";
 import { ACTION_CAMERAS, ACTION_CAMERA_NOTES, CASINO_NOTES, LOTTERY, OTHER_SPECIALS } from "@/lib/gear";
 
-export const metadata = { title: "特殊アイテム | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "特殊アイテム" };
 
 export default function SpecialsPage() {
   return (

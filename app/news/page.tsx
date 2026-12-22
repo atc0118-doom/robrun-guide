@@ -1,6 +1,6 @@
 import { NEWS } from "@/lib/content";
 
-export const metadata = { title: "アップデート情報 | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "アップデート情報" };
 
 export default function NewsPage() {
   return (

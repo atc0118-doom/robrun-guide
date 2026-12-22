@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GUIDES } from "@/lib/content";
 
-export const metadata = { title: "ガイド | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "ガイド" };
 
 export default function GuidesPage() {
   return (

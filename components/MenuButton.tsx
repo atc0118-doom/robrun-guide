@@ -9,6 +9,7 @@ const GROUPS = [
     title: "TOOLS",
     ja: "道具",
     links: [
+      ["/search", "⌕", "サイト内検索"],
       ["/wipe", "⏱", "ワイプの残り時間"],
       ["/route", "☑", "解放ルート"],
       ["/grow", "♣", "栽培タイマー"],
@@ -23,6 +24,7 @@ const GROUPS = [
     title: "DATA",
     ja: "データ",
     links: [
+      ["/heists", "✦", "強盗先（28）"],
       ["/items", "$", "アイテム売値"],
       ["/collections", "❖", "コレクションセット（34）"],
       ["/cargo", "▤", "カーゴの値段"],

@@ -2,6 +2,8 @@ import Link from "next/link";
 
 const ALL = [
   ["/", "トップ"],
+  ["/search", "検索"],
+  ["/heists", "強盗先"],
   ["/wipe", "ワイプ"],
   ["/route", "解放ルート"],
   ["/grow", "栽培タイマー"],

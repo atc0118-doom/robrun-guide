@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FAQS } from "@/lib/reference";
 
-export const metadata = { title: "よくある質問 | ROB RUN 攻略ツール（非公式）" };
+export const metadata = { title: "よくある質問" };
 
 export default function FaqPage() {
   return (

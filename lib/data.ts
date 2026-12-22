@@ -115,6 +115,11 @@ export const GOALS = [
 export const METHODS = ["店舗強盗", "銀行強盗", "カーゴ", "ゴミ箱漁り", "栽培", "警察", "その他"];
 
 export const SOURCES = [
+  { name: "MetaForge（強盗先）", url: "https://metaforge.app/rob-run/heists" },
+  { name: "RobRunWiki.net（強盗先）", url: "https://robrunwiki.net/heist-targets/" },
+  { name: "XP Journal（強盗先と道具）", url: "https://xpjournal.com/rob-run-what-to-rob/" },
+  { name: "FullBoosts（大仕事）", url: "https://fullboosts.com/blog/rob-run/articles/rob-run-heists-guide-how-to-rob-loot-escape" },
+  { name: "Timesaver（銀行強盗）", url: "https://timesaver.gg/blog/rob-run-bank-heist" },
   { name: "GAMES.GG（コレクション全セット）", url: "https://games.gg/rob-run/guides/rob-run-collection-table-list-every-set-item-and-crate-payout/" },
   { name: "Wikily（コレクションテーブル）", url: "https://wikily.gg/rob-run/collections/unique" },
   { name: "MetaForge（カーゴ）", url: "https://metaforge.app/rob-run/cargo" },

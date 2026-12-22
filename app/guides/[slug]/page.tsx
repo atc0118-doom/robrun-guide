@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
-  return { title: g ? `${g.title} | ROB RUN 攻略ツール（非公式）` : "ガイド" };
+  return { title: g ? g.title : "ガイド", description: g?.lead };
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

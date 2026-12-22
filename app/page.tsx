@@ -8,10 +8,13 @@ import { usePlayers } from "@/lib/usePlayers";
 import { GUIDES, NEWS } from "@/lib/content";
 import { ITEMS } from "@/lib/items";
 import { CARS, WEAPONS } from "@/lib/arsenal";
-import { TERMS } from "@/lib/reference";
 import { DATA_UPDATED } from "@/lib/data";
+import { HEISTS } from "@/lib/heists";
+import NextMove from "@/components/NextMove";
+import SearchBox from "@/components/SearchBox";
 
 const TOOLS = [
+  { href: "/heists", en: "HIT LIST", ja: "強盗先28か所", icon: "✦" },
   { href: "/wipe", en: "CHECKOUT", ja: "ワイプの残り時間", icon: "⏱" },
   { href: "/route", en: "SHIPMENTS", ja: "解放ルートと費用", icon: "☑" },
   { href: "/grow", en: "GREEN HOUSE", ja: "栽培タイマー", icon: "♣" },
@@ -61,17 +64,20 @@ export default function Home() {
 
   const stats = [
     { label: "今プレイ中", value: count === null ? (error ? "—" : "…") : count.toLocaleString("en-US"), href: "/players", live: true },
+    { label: "強盗先", value: String(HEISTS.length), href: "/heists" },
     { label: "アイテム", value: String(ITEMS.length), href: "/items" },
     { label: "武器", value: String(WEAPONS.length), href: "/weapons" },
     { label: "車両", value: String(CARS.length), href: "/vehicles" },
-    { label: "用語", value: String(TERMS.length), href: "/glossary" },
     { label: "データ更新", value: DATA_UPDATED.slice(5).replace("-", "/"), href: "/news" },
   ];
 
   return (
     <>
       <h1>Welcome, Hobo</h1>
-      <p className="sub">ROB RUN の非公式 攻略ツール。ワイプ、栽培、売値、武器、マップをひとつの宿で。</p>
+      <p className="sub">ROB RUN の非公式 攻略ツール。強盗先、売値、武器、ワイプをひとつの宿で。</p>
+
+      <SearchBox limit={6} />
+      <NextMove now={now} />
 
       <div className="statrow">
         {stats.map((s) => (
