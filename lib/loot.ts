@@ -101,10 +101,11 @@ export type CargoRow = {
 
 export const CARGO: CargoRow[] = [
   { name: "Unique Collection Crate", rarity: "legendary", value: 500000, cop: 125000, open: "15分", bench: "cargo", note: "ユニークのコレクション箱" },
+  { name: "Valuable Cargo（エキゾチック）", rarity: "exotic", value: 400000, cop: 100000, open: "30分", bench: "cargo", note: "12月18日のアップデートから、高価な積み荷イベントでまれに出る" },
   { name: "Golden Statue", rarity: "legendary", value: 250000, cop: 62500, note: "開けられない。そのまま売る" },
   { name: "Expensive Safe", rarity: "exotic", value: 200000, cop: 50000, open: "1時間", bench: "cargo", note: "高級金庫" },
   { name: "Rare Collection Crate", rarity: "epic", value: 150000, cop: 60000, open: "15分", bench: "cargo", note: "スペシャルのコレクション箱" },
-  { name: "Valuable Cargo", rarity: "legendary", value: 150000, cop: 25000, open: "30分", bench: "cargo", note: "高価な積み荷イベントの荷" },
+  { name: "Valuable Cargo（レジェンダリー）", rarity: "legendary", value: 150000, cop: 25000, open: "30分", bench: "cargo", note: "高価な積み荷イベントの荷" },
   { name: "Weapon Parts Box", rarity: "legendary", value: 120000, cop: 30000, open: "30分", bench: "cargo" },
   { name: "Portable Safe", rarity: "legendary", value: 100000, cop: 25000, open: "1時間", bench: "cargo", note: "持ち運べる金庫" },
   { name: "Hard Crystals（レジェンダリー）", rarity: "legendary", value: 75000, cop: 18750, open: "10秒", bench: "lab", note: "ラボの製品" },
@@ -114,6 +115,7 @@ export const CARGO: CargoRow[] = [
   { name: "Collection Crate", rarity: "uncommon", value: 50000, cop: 12500, open: "15分", bench: "cargo", note: "ベーシック・追加のコレクション箱" },
   { name: "Hard Crystals（エピック）", rarity: "epic", value: 45000, cop: 11250, open: "10秒", bench: "lab" },
   { name: "Mature Bush（エピック）", rarity: "epic", value: 45000, cop: 11250 },
+  { name: "New Year's Gift Cargo（エピック）", rarity: "epic", value: 40000, cop: 10000, open: "30分", bench: "cargo", note: "クリスマスアップデートで追加。プレゼント型の荷" },
   { name: "Alcohol Crate", rarity: "epic", value: 40000, cop: 10000, open: "30分", bench: "cargo", note: "お酒の箱" },
   { name: "Electronics Crate", rarity: "epic", value: 40000, cop: 10000, open: "30分", bench: "cargo", note: "電子機器の箱" },
   { name: "Equipment Crate", rarity: "epic", value: 40000, cop: 10000, open: "30分", bench: "cargo", note: "装備の箱" },
@@ -129,6 +131,7 @@ export const CARGO: CargoRow[] = [
   { name: "Hard Crystals（アンコモン）", rarity: "uncommon", value: 30000, cop: 7500, open: "10秒", bench: "lab" },
   { name: "Mature Bush（アンコモン）", rarity: "uncommon", value: 30000, cop: 7500 },
   { name: "Quality Reagents（エピック）", rarity: "epic", value: 30000, cop: 7500, note: "ラボの材料" },
+  { name: "New Year's Gift Cargo（アンコモン）", rarity: "uncommon", value: 25000, cop: 6250, open: "30分", bench: "cargo", note: "クリスマスアップデートで追加。柄が2種類ある" },
   { name: "Blue Suitcase", rarity: "uncommon", value: 25000, cop: 6250, open: "30分", bench: "cargo", note: "青いスーツケース" },
   { name: "Red Suitcase", rarity: "uncommon", value: 25000, cop: 6250, open: "30分", bench: "cargo", note: "赤いスーツケース" },
   { name: "White Suitcase", rarity: "uncommon", value: 25000, cop: 6250, open: "30分", bench: "cargo", note: "白いスーツケース" },
@@ -144,7 +147,7 @@ export const CARGO: CargoRow[] = [
 ];
 
 export const CARGO_HOWTO = [
-  { h: "手に入れる", list: ["高価な積み荷イベント（Valuable Cargo）で、周りの敵を片付けて車に積む", "強盗中の棚や部屋から出ることがある。街にはランダムに荷が出る場所が170か所ほどあり、ワイプごとに中身が変わる", "Lenny から密輸品（Contraband）を買い、作業台で Premium Cargo に詰め直す", "コレクションテーブルで箱を作る・栽培やラボで作る"] },
+  { h: "手に入れる", list: ["高価な積み荷イベント（Valuable Cargo）で、周りの敵を片付けて車に積む。12月18日からは、まれに$400,000のエキゾチックの荷が出る", "強盗中の棚や部屋から出ることがある。街にはランダムに荷が出る場所が170か所ほどあり、ワイプごとに中身が変わる", "Lenny から密輸品（Contraband）を買い、作業台で Premium Cargo に詰め直す", "コレクションテーブルで箱を作る・栽培やラボで作る"] },
   { h: "運ぶ", list: ["持っている間は銃がうまく使えない。空いているカーゴ枠がある車に積む", "車のカーゴ枠はルーフラックなどのパーツで増やせる", "警官に押収されると、警官側に報酬が入る（上の表の「押収」）"] },
   { h: "売る・開ける", list: ["売り先は Smuggler だけ。悪名レベルで +5%〜+25% 上がる", "多くの箱は作業台で開けられる。中身は運しだいなので、確実に稼ぐならそのまま売る", "コレクション箱は開けても入れた物が戻るだけ"] },
 ];
