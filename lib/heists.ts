@@ -130,6 +130,13 @@ export function missingTools(h: Heist, have: Partial<Record<ToolId, boolean>>) {
   return h.tools.filter((t) => !have[t]);
 }
 
+// Mini Drill 代を引いた残り（確定額の下限）と、いちばんの掘り出し物が1つ出たときの残り。
+// 銀行は掘り出し物＝金塊で確定額に入っているので lucky は出さない
+export function netOf(h: Heist) {
+  const base = h.low - (h.safes ?? 0) * MINI_PRICE;
+  return { base, lucky: h.find && h.id !== "bank" ? base + h.find.value : null };
+}
+
 export function openTime(sec: number) {
   return sec < 60 ? `${sec}秒` : `${Math.floor(sec / 60)}分${sec % 60 ? `${sec % 60}秒` : ""}`;
 }

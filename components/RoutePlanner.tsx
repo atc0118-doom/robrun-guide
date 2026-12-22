@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { money } from "@/lib/data";
-import { GOLD, HEISTS, HEIST_AREAS, TOOLS, ToolId, openTime } from "@/lib/heists";
+import { money, signedMoney as signed } from "@/lib/data";
+import { GOLD, HEISTS, HEIST_AREAS, TOOLS, ToolId, netOf, openTime } from "@/lib/heists";
 import { CITY_MINUTES, EMPTY_PLAN, LOOT_MINUTES, Plan, READY, addStop, expected, heistById, planTotals, readPlan } from "@/lib/plan";
 import { KEYS, newId, useStored } from "@/lib/useStored";
 
 const num = (v: string) => Math.max(0, Number(v) || 0);
 const opt = (v: string) => (v === "" ? null : num(v));
-const signed = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(Math.round(n)));
 
 export default function RoutePlanner() {
   const [saved, setPlan] = useStored<Plan>(KEYS.plan, EMPTY_PLAN);
@@ -20,6 +19,7 @@ export default function RoutePlanner() {
   const gross = plan.gross ?? t.low;
   const cost = t.toolCost + plan.cost;
   const ev = plan.rate !== null && plan.loss !== null ? expected(gross, cost, plan.rate, plan.loss, t.minutes) : null;
+  const shops = [...new Map(t.stops.filter((s) => s.id !== "bank").map((s) => [s.id, s.h])).values()];
   const missing = t.tools.filter((x) => !have[x]);
 
   const set = (p: Partial<Plan>) => setPlan({ ...plan, ...p });
@@ -168,6 +168,42 @@ export default function RoutePlanner() {
               ルートを空にする
             </button>
           </div>
+
+          {shops.length > 0 && (
+            <div className="card">
+              <span className="tag y">LUCKY FIND</span>
+              <h2>掘り出し物が1つ出たら</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>店</th>
+                    <th className="num">出ない回</th>
+                    <th className="num">1つ出た回</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shops.map((h) => {
+                    const n = netOf(h);
+                    return (
+                      <tr key={h.id}>
+                        <td>
+                          {h.ja}
+                          <div className="muted" style={{ fontSize: 12 }}>
+                            {h.find ? `${h.find.name ?? "最高額の品"} ${money(h.find.value)}` : "掘り出し物のデータなし"}
+                          </div>
+                        </td>
+                        <td className={"num " + (n.base < 0 ? "danger" : "cash")}>{signed(n.base)}</td>
+                        <td className={"num " + (n.lucky === null ? "muted" : n.lucky < 0 ? "danger" : "cash")}>{n.lucky === null ? "—" : signed(n.lucky)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="muted" style={{ margin: "8px 0 0" }}>
+                1回の訪問で、確定額の下限から金庫を全部開ける Mini Drill 代を引いた額です。掘り出し物はその店でいちばん高い品で、出る確率はわかっていません。上の合計や下の平均には入れていません。
+              </p>
+            </div>
+          )}
 
           <div className="card">
             <span className="tag r">RISK</span>

@@ -178,6 +178,10 @@ export function routeRemaining(checked: Checked) {
   return ROUTE.reduce((a, s) => a + stepRemaining(s, checked), 0);
 }
 
+export function signedMoney(n: number) {
+  return (n < 0 ? "−" : "") + money(Math.abs(Math.round(n)));
+}
+
 export function money(n: number) {
   return "$" + Math.round(n).toLocaleString("en-US");
 }

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Fragment, useState } from "react";
-import { money } from "@/lib/data";
-import { HEISTS, HEIST_AREAS, Heist, TOOLS, ToolId, missingTools, openTime } from "@/lib/heists";
+import { money, signedMoney } from "@/lib/data";
+import { HEISTS, HEIST_AREAS, Heist, TOOLS, ToolId, missingTools, netOf, openTime } from "@/lib/heists";
 import { FENCE_BONUS } from "@/lib/items";
 import { EMPTY_PLAN, Plan, addStop, readPlan } from "@/lib/plan";
 import { KEYS, newId, useStored } from "@/lib/useStored";
@@ -134,6 +134,13 @@ export default function HeistPlanner() {
                             <b>{h.cams ? `${h.cams}台以上` : "報告なし"}</b>
                           </div>
                         </div>
+                        {!!h.safes && netOf(h).lucky !== null && (
+                          <p className="muted" style={{ margin: "8px 0 0" }}>
+                            Mini Drill {h.safes}台の代金を引くと、掘り出し物なしで
+                            <b className={netOf(h).base < 0 ? "danger" : "cash"}>{signedMoney(netOf(h).base)}</b>、いちばんの品が1つ出れば
+                            <b className={netOf(h).lucky! < 0 ? "danger" : "cash"}>{signedMoney(netOf(h).lucky!)}</b>（悪名ボーナスなし）
+                          </p>
+                        )}
                         {h.tools.length > 0 && (
                           <ul className="plain" style={{ marginTop: 8, fontSize: 13 }}>
                             {h.tools.map((t) => (
