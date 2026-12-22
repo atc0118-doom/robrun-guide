@@ -15,6 +15,12 @@ export const TOOLS: Record<ToolId, { ja: string; how: string }> = {
   jammer: { ja: "Jammer", how: "確かな入手方法はまだ見つかっていない" },
 };
 
+export const MINI_PRICE = 18000;
+// 銀行で毎回かかる現金。Drill の交換に $50,000、IDカード用の Deposit Box Keys が $100,000。交換に出すカメラなどの価値は含まない
+export const BANK_CASH = { drill: 50000, idcard: 100000 };
+// 銀行の金塊。low / high に63本ぶんが入っている
+export const GOLD = { bars: 63, price: 52000, stack: 5, cells: 2 };
+
 export type HeistArea = "Downtown" | "Sunny Beach" | "Palmside" | "Loraine Hills";
 export const HEIST_AREAS: HeistArea[] = ["Sunny Beach", "Downtown", "Palmside", "Loraine Hills"];
 
@@ -30,35 +36,36 @@ export type Heist = {
   cams: number; // 少なくともこの台数
   spots: number;
   tools: ToolId[];
+  safes?: number; // Mini Drill で開ける金庫の数（1つに1台使う）
   tip?: string;
 };
 
 export const HEISTS: Heist[] = [
-  { id: "bank", name: "Looty Bay Bank", ja: "ルーティベイ銀行", area: "Downtown", low: 3626000, high: 3996000, find: { name: "Gold Bar", value: 52000 }, sec: 378, cams: 0, spots: 28, tools: ["drill", "idcard", "mini"], tip: "金額のほとんどは奥の金塊。IDカードがないと入れない" },
-  { id: "police", name: "Police Station", ja: "警察署", area: "Palmside", low: 504942, high: 595392, find: { value: 12800 }, sec: 182, cams: 1, spots: 44, tools: ["idcard", "card", "mini"], tip: "金額のほとんどは地下の武器庫。警官プレイヤーの出勤場所でもある" },
-  { id: "grand", name: "Grand Hotel", ja: "グランドホテル", area: "Sunny Beach", low: 63556, high: 118556, find: { name: "PRIDE Ring", value: 34876 }, sec: 123, cams: 2, spots: 50, tools: ["card", "mini", "jammer"], tip: "宝飾品の掘り出し物が多い。カメラは5台という報告もある" },
-  { id: "strip", name: "Strip Club", ja: "ストリップクラブ", area: "Sunny Beach", low: 62690, high: 105840, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 131, cams: 0, spots: 44, tools: ["room", "safe", "mini"], tip: "警報の操作盤が1つある。VIP ルームはレジェンダリーの部屋鍵" },
-  { id: "cot3", name: "Cottage No. 3", ja: "コテージ3号", area: "Loraine Hills", low: 59204, high: 99504, sec: 134, cams: 1, spots: 30, tools: ["mini"], tip: "必要なのは Mini Drill だけ。そのわりに確定額が大きい" },
-  { id: "gas", name: "Gas Station", ja: "ガソリンスタンド", area: "Downtown", low: 16150, high: 21100, find: { name: "Premium Car Compressor", value: 29760 }, sec: 195, cams: 0, spots: 35, tools: ["room", "safe", "mini"], tip: "隠し部屋が2つ。左はエピック、右はレジェンダリーの鍵" },
-  { id: "art", name: "Art Gallery", ja: "美術館", area: "Palmside", low: 10650, high: 15900, find: { name: "Stone Maiden Statue", value: 27420 }, sec: 120, cams: 3, spots: 101, tools: ["card", "mini", "glass"], tip: "漁れる場所が101か所で街いちばん。展示の BIG EGG #53（$550,000）は確定額に入っていない" },
+  { id: "bank", name: "Looty Bay Bank", ja: "ルーティベイ銀行", area: "Downtown", low: 3626000, high: 3996000, find: { name: "Gold Bar", value: 52000 }, sec: 378, cams: 0, spots: 28, tools: ["drill", "idcard", "mini"], safes: 3, tip: "金額のほとんどは奥の金塊。IDカードがないと入れない" },
+  { id: "police", name: "Police Station", ja: "警察署", area: "Palmside", low: 504942, high: 595392, find: { value: 12800 }, sec: 182, cams: 1, spots: 44, tools: ["idcard", "card", "mini"], safes: 3, tip: "金額のほとんどは地下の武器庫。警官プレイヤーの出勤場所でもある" },
+  { id: "grand", name: "Grand Hotel", ja: "グランドホテル", area: "Sunny Beach", low: 63556, high: 118556, find: { name: "PRIDE Ring", value: 34876 }, sec: 123, cams: 2, spots: 50, tools: ["card", "mini", "jammer"], safes: 2, tip: "宝飾品の掘り出し物が多い。カメラは5台という報告もある" },
+  { id: "strip", name: "Strip Club", ja: "ストリップクラブ", area: "Sunny Beach", low: 62690, high: 105840, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 131, cams: 0, spots: 44, tools: ["room", "safe", "mini"], safes: 2, tip: "警報の操作盤が1つある。VIP ルームはレジェンダリーの部屋鍵" },
+  { id: "cot3", name: "Cottage No. 3", ja: "コテージ3号", area: "Loraine Hills", low: 59204, high: 99504, sec: 134, cams: 1, spots: 30, tools: ["mini"], safes: 2, tip: "必要なのは Mini Drill だけ。そのわりに確定額が大きい" },
+  { id: "gas", name: "Gas Station", ja: "ガソリンスタンド", area: "Downtown", low: 16150, high: 21100, find: { name: "Premium Car Compressor", value: 29760 }, sec: 195, cams: 0, spots: 35, tools: ["room", "safe", "mini"], safes: 3, tip: "隠し部屋が2つ。左はエピック、右はレジェンダリーの鍵" },
+  { id: "art", name: "Art Gallery", ja: "美術館", area: "Palmside", low: 10650, high: 15900, find: { name: "Stone Maiden Statue", value: 27420 }, sec: 120, cams: 3, spots: 101, tools: ["card", "mini", "glass"], safes: 2, tip: "漁れる場所が101か所で街いちばん。展示の BIG EGG #53（$550,000）は確定額に入っていない" },
   { id: "jewe", name: "Jewelry Store East", ja: "宝石店（東）", area: "Downtown", low: 4500, high: 10800, find: { name: "AMINA Earrings", value: 33840 }, sec: 6, cams: 2, spots: 28, tools: [], tip: "手ぶらで行ける店では最高額。カメラは4台という報告もある" },
   { id: "jeww", name: "Jewelry Store West", ja: "宝石店（西）", area: "Sunny Beach", low: 4500, high: 10800, find: { name: "AMINA Earrings", value: 33840 }, sec: 6, cams: 2, spots: 28, tools: [], tip: "東の店と同じ作り。東が混んでいたらこちらへ" },
-  { id: "cot5", name: "Cottage No. 5", ja: "コテージ5号", area: "Loraine Hills", low: 8704, high: 9304, sec: 74, cams: 0, spots: 24, tools: ["mini"] },
+  { id: "cot5", name: "Cottage No. 5", ja: "コテージ5号", area: "Loraine Hills", low: 8704, high: 9304, sec: 74, cams: 0, spots: 24, tools: ["mini"], safes: 1 },
   { id: "ocean", name: "Ocean Breeze Café", ja: "オーシャンブリーズ・カフェ", area: "Sunny Beach", low: 2550, high: 8700, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 4, cams: 0, spots: 19, tools: ["safe"], tip: "カメラなし。最初の練習に向く" },
   { id: "rusty", name: "Rusty Burgers Café", ja: "ラスティバーガー", area: "Downtown", low: 2250, high: 8100, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 7, cams: 0, spots: 17, tools: ["safe"], tip: "カメラなし。最初の練習に向く" },
-  { id: "phs", name: "Pharmacy (Sunny Beach)", ja: "薬局（サニービーチ）", area: "Sunny Beach", low: 2100, high: 6000, find: { name: "Cosmetic Ampule", value: 25216 }, sec: 72, cams: 1, spots: 23, tools: ["room", "safe", "mini"] },
-  { id: "eqe", name: "Equipment Store East", ja: "装備店（東）", area: "Downtown", low: 1950, high: 5700, find: { name: "Collectible Multitool", value: 30400 }, sec: 128, cams: 0, spots: 17, tools: ["room", "mini"] },
-  { id: "eqw", name: "Equipment Store West", ja: "装備店（西）", area: "Sunny Beach", low: 1950, high: 5700, find: { name: "Collectible Multitool", value: 30400 }, sec: 128, cams: 0, spots: 17, tools: ["room", "mini"] },
-  { id: "cvs", name: "Convenience Store (Sunny Beach)", ja: "コンビニ（サニービーチ）", area: "Sunny Beach", low: 1800, high: 5400, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 70, cams: 1, spots: 19, tools: ["room", "safe", "mini"] },
+  { id: "phs", name: "Pharmacy (Sunny Beach)", ja: "薬局（サニービーチ）", area: "Sunny Beach", low: 2100, high: 6000, find: { name: "Cosmetic Ampule", value: 25216 }, sec: 72, cams: 1, spots: 23, tools: ["room", "safe", "mini"], safes: 1 },
+  { id: "eqe", name: "Equipment Store East", ja: "装備店（東）", area: "Downtown", low: 1950, high: 5700, find: { name: "Collectible Multitool", value: 30400 }, sec: 128, cams: 0, spots: 17, tools: ["room", "mini"], safes: 2 },
+  { id: "eqw", name: "Equipment Store West", ja: "装備店（西）", area: "Sunny Beach", low: 1950, high: 5700, find: { name: "Collectible Multitool", value: 30400 }, sec: 128, cams: 0, spots: 17, tools: ["room", "mini"], safes: 2 },
+  { id: "cvs", name: "Convenience Store (Sunny Beach)", ja: "コンビニ（サニービーチ）", area: "Sunny Beach", low: 1800, high: 5400, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 70, cams: 1, spots: 19, tools: ["room", "safe", "mini"], safes: 1 },
   { id: "cvc", name: "Convenience Store (Downtown Center)", ja: "コンビニ（中央）", area: "Downtown", low: 1650, high: 5100, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 7, cams: 0, spots: 14, tools: ["safe"] },
-  { id: "gune", name: "Gun Shop East", ja: "銃砲店（東）", area: "Downtown", low: 1650, high: 5100, find: { value: 24890 }, sec: 129, cams: 0, spots: 26, tools: ["room", "mini"] },
-  { id: "gunw", name: "Gun Shop West", ja: "銃砲店（西）", area: "Sunny Beach", low: 1650, high: 5100, find: { value: 24890 }, sec: 129, cams: 0, spots: 26, tools: ["room", "mini"] },
+  { id: "gune", name: "Gun Shop East", ja: "銃砲店（東）", area: "Downtown", low: 1650, high: 5100, find: { value: 24890 }, sec: 129, cams: 0, spots: 26, tools: ["room", "mini"], safes: 2 },
+  { id: "gunw", name: "Gun Shop West", ja: "銃砲店（西）", area: "Sunny Beach", low: 1650, high: 5100, find: { value: 24890 }, sec: 129, cams: 0, spots: 26, tools: ["room", "mini"], safes: 2 },
   { id: "eld", name: "Electronics Store (Downtown)", ja: "家電店（ダウンタウン）", area: "Downtown", low: 1500, high: 4800, find: { value: 29556 }, sec: 6, cams: 1, spots: 15, tools: [] },
   { id: "els", name: "Electronics Store (Sunny Beach)", ja: "家電店（サニービーチ）", area: "Sunny Beach", low: 1500, high: 4800, find: { value: 29556 }, sec: 4, cams: 0, spots: 21, tools: ["safe"] },
-  { id: "reef", name: "Reef Hotel", ja: "リーフホテル", area: "Sunny Beach", low: 1050, high: 3900, find: { name: "Platinum Disc", value: 36936 }, sec: 132, cams: 2, spots: 22, tools: ["room", "safe", "mini"], tip: "確定額は小さいが、掘り出し物は大仕事を除いて最高額" },
+  { id: "reef", name: "Reef Hotel", ja: "リーフホテル", area: "Sunny Beach", low: 1050, high: 3900, find: { name: "Platinum Disc", value: 36936 }, sec: 132, cams: 2, spots: 22, tools: ["room", "safe", "mini"], safes: 2, tip: "確定額は小さいが、掘り出し物は大仕事を除いて最高額" },
   { id: "seasons", name: "Seasons Hotel", ja: "シーズンズホテル", area: "Sunny Beach", low: 950, high: 3700, find: { name: "Platinum Disc", value: 36936 }, sec: 7, cams: 1, spots: 14, tools: ["safe"], tip: "Reef Hotel と同じ掘り出し物を、ずっと短い時間で狙える" },
-  { id: "phd", name: "Pharmacy (Downtown)", ja: "薬局（ダウンタウン）", area: "Downtown", low: 1500, high: 3600, find: { name: "Cosmetic Ampule", value: 25216 }, sec: 72, cams: 1, spots: 23, tools: ["room", "safe", "mini"] },
-  { id: "cvn", name: "Convenience Store (Downtown North)", ja: "コンビニ（北）", area: "Downtown", low: 1200, high: 3000, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 70, cams: 1, spots: 19, tools: ["room", "safe", "mini"] },
+  { id: "phd", name: "Pharmacy (Downtown)", ja: "薬局（ダウンタウン）", area: "Downtown", low: 1500, high: 3600, find: { name: "Cosmetic Ampule", value: 25216 }, sec: 72, cams: 1, spots: 23, tools: ["room", "safe", "mini"], safes: 1 },
+  { id: "cvn", name: "Convenience Store (Downtown North)", ja: "コンビニ（北）", area: "Downtown", low: 1200, high: 3000, find: { name: "Golden Jaguar Bottle", value: 27700 }, sec: 70, cams: 1, spots: 19, tools: ["room", "safe", "mini"], safes: 1 },
   { id: "noble", name: "Noble's Mansion", ja: "貴族の邸宅", area: "Loraine Hills", low: 530, high: 980, sec: 8, cams: 1, spots: 22, tools: [], tip: "カメラは4台という報告もある" },
   { id: "elite", name: "Elite Cottage", ja: "高級コテージ", area: "Loraine Hills", low: 460, high: 760, sec: 8, cams: 0, spots: 21, tools: [] },
   { id: "cot4", name: "Cottage No. 4", ja: "コテージ4号", area: "Loraine Hills", low: 300, high: 600, sec: 10, cams: 0, spots: 19, tools: [], tip: "警報の操作盤が1つある" },

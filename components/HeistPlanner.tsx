@@ -5,14 +5,15 @@ import { Fragment, useState } from "react";
 import { money } from "@/lib/data";
 import { HEISTS, HEIST_AREAS, Heist, TOOLS, ToolId, missingTools, openTime } from "@/lib/heists";
 import { FENCE_BONUS } from "@/lib/items";
-import { EMPTY_PLAN, Plan, addStop } from "@/lib/plan";
+import { EMPTY_PLAN, Plan, addStop, readPlan } from "@/lib/plan";
 import { KEYS, newId, useStored } from "@/lib/useStored";
 
 type Sort = "fixed" | "find" | "time";
 
 export default function HeistPlanner() {
   const [have, setHave] = useStored<Partial<Record<ToolId, boolean>>>(KEYS.tools, {});
-  const [plan, setPlan] = useStored<Plan>(KEYS.plan, EMPTY_PLAN);
+  const [saved, setPlan] = useStored<Plan>(KEYS.plan, EMPTY_PLAN);
+  const plan = readPlan(saved);
   const [area, setArea] = useState("all");
   const [ready, setReady] = useState(false);
   const [sort, setSort] = useState<Sort>("fixed");
@@ -137,7 +138,7 @@ export default function HeistPlanner() {
                           <ul className="plain" style={{ marginTop: 8, fontSize: 13 }}>
                             {h.tools.map((t) => (
                               <li key={t}>
-                                <b>{TOOLS[t].ja}</b>：{TOOLS[t].how}
+                                <b>{TOOLS[t].ja}{t === "mini" && h.safes ? ` ×${h.safes}台` : ""}</b>：{TOOLS[t].how}
                               </li>
                             ))}
                           </ul>
