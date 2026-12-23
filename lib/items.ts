@@ -220,6 +220,8 @@ export const ITEMS: ItemRow[] = [
   { name: "Mature Bush（成熟・レジェンダリー）", cat: "栽培", rarity: "legendary", sell: 60000, note: "Smugglerに株ごと納品。農場から無くなる" },
   { name: "Mature Bush（成熟・エピック）", cat: "栽培", rarity: "epic", sell: 45000 },
   { name: "Mature Bush（成熟・アンコモン）", cat: "栽培", rarity: "uncommon", sell: 30000 },
+  { name: "Jammer", cat: "特殊", rarity: "exotic", sell: 64000, note: "グランドホテルの展示車（Buletti Soltempra）を盗む大仕事に使う", where: "まれな戦利品（決まった場所はない）", desc: "電波を妨害する赤い装置。売るより大仕事に回すかどうかで迷う品" },
+  { name: "Electronic Fuse（エキゾチック）", cat: "拠点", rarity: "exotic", sell: 400000, note: "拠点に差すと防御20ポイント分", where: "まれな戦利品（場所はまだ不明）", desc: "赤い電子ヒューズ。売れば40万ドルになる" },
   { name: "Yacht Key", cat: "特殊", rarity: "exotic", sell: 2000000, desc: "ヨットのカギ。Fence で200万ドルと、持ち物の売値では飛び抜けて高い。手に入る場所はまだ確認されていない" },
   { name: "K9 Body Armor", cat: "ギア", rarity: "legendary", sell: 52156, size: [2, 2], desc: "警察犬用の防弾ベスト。売り物としては2×2で5万ドル超え" },
   { name: "Gold Bar", cat: "宝飾品", rarity: "legendary", sell: 52000, size: [2, 1], stack: 5, where: "Looty Bay 銀行（金庫室など）", desc: "金の延べ棒。5本まで重ねられ、1マスに詰めると26万ドルになる" },

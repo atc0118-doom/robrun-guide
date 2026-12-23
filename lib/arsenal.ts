@@ -151,7 +151,7 @@ export const OTHER_VEHICLES: OtherVehicle[] = [
     body: "police",
     kind: "警官専用",
     price: "買えない",
-    rules: ["警官として出勤すると、Looty Bay の警察署でそのシフトの間だけ支給される"],
+    rules: ["警官として出勤すると、Looty Bay の警察署でそのシフトの間だけ支給される", "12月18日の更新で、普通のパトカーは4人乗りから2人乗りになった。4人で動くなら2台いる"],
   },
 ];
 
