@@ -290,6 +290,20 @@ export const ITEMS: ItemRow[] = [
   { name: "Harvest Bag（エピック）", cat: "栽培", rarity: "epic", sell: 6000, size: [1, 1], stack: 10, where: "自分の Grow Table", desc: "収穫袋。10個まで重ねられる" },
   { name: "Harvest Bag（アンコモン）", cat: "栽培", rarity: "uncommon", sell: 4000, size: [1, 1], stack: 10, where: "自分の Grow Table", desc: "収穫袋。10個まで重ねられる" },
   { name: "Grow Room", cat: "拠点", rarity: "epic", sell: 40000, note: "売値は推定" },
+  { name: "Cargo Sheet Lv3（満タン）", cat: "特殊", rarity: "legendary", sell: 300000, note: "持ったままカーゴを36回納品すると満タンになる", size: [2, 1], desc: "密輸の記録が書き込まれた書類。満タンなら1枚30万ドル" },
+  { name: "Cargo Sheet Lv3（途中）", cat: "特殊", rarity: "legendary", sell: 6000, size: [2, 1], desc: "書き込み途中のカーゴシート。売るなら満タンにしてから" },
+  { name: "Cargo Sheet Lv2（満タン）", cat: "特殊", rarity: "epic", sell: 80000, note: "持ったままカーゴを12回納品すると満タンになる", size: [2, 1], desc: "書き込みが終わったカーゴシート（エピック）" },
+  { name: "Cargo Sheet Lv2（途中）", cat: "特殊", rarity: "epic", sell: 3000, size: [2, 1], desc: "書き込み途中のカーゴシート（エピック）" },
+  { name: "Cargo Sheet Lv1（満タン）", cat: "特殊", rarity: "uncommon", sell: 60000, note: "持ったままカーゴを5回納品すると満タンになる", size: [2, 1], desc: "書き込みが終わったカーゴシート（アンコモン）" },
+  { name: "Cargo Sheet Lv1（途中）", cat: "特殊", rarity: "uncommon", sell: 1500, size: [2, 1], desc: "書き込み途中のカーゴシート（アンコモン）" },
+  { name: "Code Tablet（満タン）", cat: "特殊", rarity: "epic", sell: 75000, note: "持ったまま金庫を4つ開けると満タン。3枚で Glass Cutter と交換できる", size: [2, 1], desc: "金庫破りの記録がたまったタブレット" },
+  { name: "Code Tablet（途中）", cat: "特殊", rarity: "epic", sell: 2000, size: [2, 1], desc: "まだ金庫を開け終わっていないタブレット" },
+  { name: "Deposit Box Keys（満タン）", cat: "特殊", rarity: "legendary", sell: 20000, note: "銀行の貸金庫を開けて60ポイントためると満タン。金塊の金庫の ID カードと交換できる", size: [1, 1], desc: "貸金庫の鍵束。売るより交換に回す品" },
+  { name: "Deposit Box Keys（途中）", cat: "特殊", rarity: "legendary", sell: 10000, size: [1, 1], desc: "まだポイントがたまっていない貸金庫の鍵束" },
+  { name: "Captain's Badge", cat: "特殊", rarity: "legendary", sell: 10000, note: "警官で出勤するとき Captain の装備を選べる（1回で消える）", stack: 3, desc: "警部のバッジ。3種類のバッジで一番上" },
+  { name: "Lieutenant's Badge", cat: "特殊", rarity: "epic", sell: 4000, note: "警官で出勤するとき Lieutenant の装備を選べる（1回で消える）", stack: 5, desc: "警部補のバッジ" },
+  { name: "Sergeant's Badge", cat: "特殊", rarity: "uncommon", sell: 800, note: "15個で Lieutenant's Badge と交換できる", stack: 10, where: "街の戦利品、警官の給料", desc: "巡査部長のバッジ。一番下のバッジ" },
+  { name: "Decoder（レジェンダリー）", cat: "特殊", rarity: "legendary", sell: 40000, note: "他人の拠点の防御を破るのに使う", size: [2, 1], stack: 10, desc: "金色のデコーダー。レイド用の道具で一番強い" },
 ];
 
 // ノトリアティ（悪名）による売値アップ（レベル1〜5）
