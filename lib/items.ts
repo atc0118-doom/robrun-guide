@@ -304,6 +304,16 @@ export const ITEMS: ItemRow[] = [
   { name: "Lieutenant's Badge", cat: "特殊", rarity: "epic", sell: 4000, note: "警官で出勤するとき Lieutenant の装備を選べる（1回で消える）", stack: 5, desc: "警部補のバッジ" },
   { name: "Sergeant's Badge", cat: "特殊", rarity: "uncommon", sell: 800, note: "15個で Lieutenant's Badge と交換できる", stack: 10, where: "街の戦利品、警官の給料", desc: "巡査部長のバッジ。一番下のバッジ" },
   { name: "Decoder（レジェンダリー）", cat: "特殊", rarity: "legendary", sell: 40000, note: "他人の拠点の防御を破るのに使う", size: [2, 1], stack: 10, desc: "金色のデコーダー。レイド用の道具で一番強い" },
+  { name: "Decoder（エピック）", cat: "特殊", rarity: "epic", sell: 5000, note: "他人の拠点の防御を3下げる。アンコモン3個と$10,000で交換できる", size: [2, 1], stack: 10, desc: "紫のデコーダー。レイドの主力になる中くらいの道具" },
+  { name: "Decoder（アンコモン）", cat: "特殊", rarity: "uncommon", sell: 1000, note: "他人の拠点の防御を1下げる", size: [2, 1], stack: 10, where: "金庫や棚など街の漁りスポット", desc: "緑のデコーダー。一番弱いレイド用の道具" },
+  { name: "Drill", cat: "特殊", rarity: "legendary", sell: 32800, note: "銀行の金庫室の扉を開ける。Lenny's Motel の怪しいドアで交換して手に入れる", size: [3, 2], desc: "大きな据え置き型のドリル。売るより銀行の大仕事に回す品" },
+  { name: "Bolt Cutter（レジェンダリー）", cat: "特殊", rarity: "legendary", sell: 8000, desc: "上位版のボルトカッター" },
+  { name: "Bolt Cutter（アンコモン）", cat: "特殊", rarity: "uncommon", sell: 1200, desc: "ふつうのボルトカッター" },
+  { name: "Concrete Fence", cat: "拠点", rarity: "legendary", sell: 200000, note: "区画 Lv3 で使えるようになる一番固いフェンス", desc: "コンクリートの塀。拠点のまわりを囲む" },
+  { name: "Large Rack", cat: "拠点", rarity: "epic", sell: 18600, size: [2, 2], desc: "カーゴ置き場にする大きな棚" },
+  { name: "Car Garage", cat: "拠点", rarity: "uncommon", sell: 10000, desc: "車をしまっておく車庫" },
+  { name: "First Aid Cabinet", cat: "拠点", rarity: "uncommon", sell: 6000, desc: "拠点に置く救急用の戸棚" },
+  { name: "Car Lift", cat: "拠点", rarity: "uncommon", sell: 4000, desc: "車のパーツを付け替えるためのリフト" },
 ];
 
 // ノトリアティ（悪名）による売値アップ（レベル1〜5）
