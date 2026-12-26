@@ -50,7 +50,7 @@ export const ROUTE: Step[] = [
       { id: "lockpick", name: "Lockpick", research: 5000, purchase: 99 },
       { id: "sportsbag", name: "Sports Bag", research: 5000, purchase: 5000 },
       { id: "actioncam", name: "Action Camera", research: 5000, purchase: 15000 },
-      { id: "kl545", name: "KL-545（Mk1で十分）", research: 0, purchase: 6000 },
+      { id: "kl545", name: "KL-545（Mk1で十分）", research: 25000, purchase: 6000 },
     ],
   },
   {
@@ -167,6 +167,8 @@ export const SOURCES = [
   { name: "GGWTB（クリスマスアップデート）", url: "https://ggwtb.com/blog/rob-run-christmas-update-guide-gift-box-loot--police-car-nerfs-raid-rules" },
   { name: "Power Up Gaming（ギフトの売値）", url: "https://powerupgaming.co.uk/2026/12/21/rob-run-christmas-update-best-new-loot-gift-box-drops/" },
   { name: "RobRun Companion（アイテム売値）", url: "https://robruncompanion.com/items/" },
+  { name: "Timesaver（研究費と購入費）", url: "https://timesaver.gg/blog/rob-run-shipments" },
+  { name: "GamesFuze（最初に買う物）", url: "https://gamesfuze.com/guides/rob-run-best-investments-and-unlocks-to-buy-first/" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
