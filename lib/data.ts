@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-25";
+export const DATA_UPDATED = "2026-12-26";
 
 export type Item = {
   id: string;
@@ -155,6 +155,8 @@ export const SOURCES = [
   { name: "Timesaver（立ち退き権）", url: "https://timesaver.gg/blog/rob-run-eviction-right" },
   { name: "RR-Wiki（アイテム売値）", url: "https://rr-wiki.com/en/items" },
   { name: "MetaForge（拠点の設備）", url: "https://metaforge.app/rob-run/database/base" },
+  { name: "AllThings.How（ロードマップ）", url: "https://allthings.how/rob-run-roadmap/" },
+  { name: "MetaForge（今後の予定）", url: "https://metaforge.app/rob-run/upcoming-rob-run-features" },
   { name: "xBoosty（デコーダー）", url: "https://xboosty.com/blog/rob-run/how-to-get-decoders-in-rob-run-every-tier-and-where-they-drop-76" },
   { name: "MetaForge（アイテム個別ページ）", url: "https://metaforge.app/rob-run/database/all/page/6" },
   { name: "OutputLag（クリスマスアップデート）", url: "https://outputlag.com/guides/rob-run-christmas-update/" },
