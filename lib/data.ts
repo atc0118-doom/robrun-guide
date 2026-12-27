@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-26";
+export const DATA_UPDATED = "2026-12-27";
 
 export type Item = {
   id: string;
@@ -169,6 +169,13 @@ export const SOURCES = [
   { name: "RobRun Companion（アイテム売値）", url: "https://robruncompanion.com/items/" },
   { name: "Timesaver（研究費と購入費）", url: "https://timesaver.gg/blog/rob-run-shipments" },
   { name: "GamesFuze（最初に買う物）", url: "https://gamesfuze.com/guides/rob-run-best-investments-and-unlocks-to-buy-first/" },
+  { name: "ROB RUN Wiki（更新情報）", url: "https://robrunwiki.com/en/updates/" },
+  { name: "SteamDB（12月25日のビルド）", url: "https://steamdb.info/patchnotes/27672270/" },
+  { name: "GAMES.GG（Powder）", url: "https://games.gg/rob-run/guides/where-to-find-powder/" },
+  { name: "GAMES.GG（レジェンダリー一覧）", url: "https://games.gg/rob-run/guides/all-legendary-items/" },
+  { name: "AllThings.How（薬物系のアイテム）", url: "https://allthings.how/games/rob-run/drugs/" },
+  { name: "Wikily（鎮痛剤）", url: "https://wikily.gg/rob-run/medicine/painkillers" },
+  { name: "MetaForge（Grow Table）", url: "https://metaforge.app/rob-run/database/grow-table" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 

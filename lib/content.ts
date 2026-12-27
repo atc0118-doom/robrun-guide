@@ -5,6 +5,15 @@ export type NewsItem = { date: string; title: string; points: string[] };
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-25",
+    title: "12月25日のホットフィックス",
+    points: [
+      "いくつかの不具合を直し、全体の安定性を上げる小さな更新（公式 Discord で告知）",
+      "どの不具合を直したかは書かれておらず、数値の変更も告知されていない",
+      "Steam でも同じ日にゲームのビルドが更新された",
+    ],
+  },
+  {
     date: "2026-12-18",
     title: "クリスマスアップデート：立ち退き権が復活",
     points: [

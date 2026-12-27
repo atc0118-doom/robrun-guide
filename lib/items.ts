@@ -314,6 +314,20 @@ export const ITEMS: ItemRow[] = [
   { name: "Car Garage", cat: "拠点", rarity: "uncommon", sell: 10000, desc: "車をしまっておく車庫" },
   { name: "First Aid Cabinet", cat: "拠点", rarity: "uncommon", sell: 6000, desc: "拠点に置く救急用の戸棚" },
   { name: "Car Lift", cat: "拠点", rarity: "uncommon", sell: 4000, desc: "車のパーツを付け替えるためのリフト" },
+  { name: "Candy", cat: "医療品", rarity: "legendary", sell: 23246, desc: "お菓子の名前で呼ばれている違法な薬。名前に似合わずかなり高く売れる" },
+  { name: "Powder", cat: "医療品", rarity: "epic", sell: 4052, stack: 3, where: "コテージ、警察署", desc: "高価な違法の粉。3つまで重ねられる" },
+  { name: "Painkillers（アンコモン）", cat: "医療品", rarity: "uncommon", sell: 200, size: [1, 1], stack: 5, where: "薬局、街の戦利品、Black Market", desc: "体力を25回復する鎮痛剤。歩きながら使える" },
+  { name: "Painkillers（エピック）", cat: "医療品", rarity: "epic", sell: 640, size: [1, 1], stack: 5, desc: "体力を40回復する強い鎮痛剤。歩きながら使える" },
+  { name: "Glass Cutter", cat: "特殊", rarity: "legendary", sell: 20000, note: "Lenny's Motel の怪しいドアで、満タンの Code Tablet 3枚と交換", desc: "ガラスを切る道具。美術館の展示品を盗む大仕事に使う" },
+  { name: "Master Key", cat: "特殊", rarity: "epic", sell: 22000, note: "コレクション用の鍵が要る33か所は開かない" },
+  { name: "Mini Drill", cat: "特殊", rarity: "epic", sell: 7200, note: "研究 $100,000・1台 $18,000（区域レベル II）", desc: "小さなドリル。重い金庫を1つ開けるたびに1台使う" },
+  { name: "Lockpick", cat: "特殊", rarity: "uncommon", sell: 40, note: "Black Market で1本 $99", desc: "ピッキング道具。鍵の掛かったドアや棚を開ける" },
+  { name: "Grow Table", cat: "栽培", rarity: "uncommon", sell: 16000, size: [2, 2], desc: "株を6つ置ける栽培台。Grow Room に6台まで置ける" },
+  { name: "Fan", cat: "栽培", rarity: "uncommon", sell: 10000, desc: "栽培台に付ける扇風機。株が育つのが少し速くなる" },
+  { name: "Collection Table", cat: "拠点", rarity: "uncommon", sell: 6000, desc: "小物をそろえてコレクション箱にする台。家に置く" },
+  { name: "Contraband Workbench", cat: "拠点", rarity: "uncommon", sell: 8000, desc: "密輸品を作る作業台" },
+  { name: "Cargo Workbench", cat: "拠点", rarity: "uncommon", sell: 6000, desc: "カーゴ関係の作業をする台" },
+  { name: "Helipad", cat: "拠点", rarity: "legendary", sell: 200000, note: "ヘリコプターの置き場。Large Car Garage の次に解放", desc: "ヘリを置くための発着場" },
 ];
 
 // ノトリアティ（悪名）による売値アップ（レベル1〜5）
