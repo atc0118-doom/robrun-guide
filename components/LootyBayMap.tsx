@@ -33,7 +33,7 @@ export default function LootyBayMap() {
         style={{ width: "100%", height, border: 0, borderRadius: 10, display: "block", background: "#2a2118" }}
       />
       <p className="muted" style={{ fontSize: 12, marginTop: 8 }}>
-        施設の名前と並びは、ファン製マップ2つ（robrun.city・robrun.win）で照合しました。道や建物の絵はオリジナルの略図なので、距離や細かい位置は実際の街とずれます。
+        施設の名前と並びは、ファン製マップ2つ（robrun.city・robrun.win）で照合しました。道と海岸線は位置関係を参考に描いたオリジナルの絵で、建物の形や小道は省いています。
       </p>
     </>
   );
