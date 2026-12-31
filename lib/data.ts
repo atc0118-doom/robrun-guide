@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-30";
+export const DATA_UPDATED = "2026-12-31";
 
 export type Item = {
   id: string;
@@ -180,6 +180,7 @@ export const SOURCES = [
   { name: "ROB RUN Info（12月29日のアップデート）", url: "https://robrun.info/en/updates/patch-2026-12-29/" },
   { name: "RobRunDB（12月29日のアップデート）", url: "https://robrundb.com/guide/december-29-2026-update" },
   { name: "RobRun City（アイテム売値）", url: "https://robrun.city/items" },
+  { name: "Looty Bay Database（アイテム売値・大きさ）", url: "https://lootybay.com/database" },
   { name: "RobRun Codex（薬物系のアイテム）", url: "https://robruncodex.com/en/database/drugs/" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
