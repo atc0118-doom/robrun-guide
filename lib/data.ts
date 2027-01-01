@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2026-12-31";
+export const DATA_UPDATED = "2027-01-01";
 
 export type Item = {
   id: string;
@@ -182,6 +182,10 @@ export const SOURCES = [
   { name: "RobRun City（アイテム売値）", url: "https://robrun.city/items" },
   { name: "Looty Bay Database（アイテム売値・大きさ）", url: "https://lootybay.com/database" },
   { name: "RobRun Codex（薬物系のアイテム）", url: "https://robruncodex.com/en/database/drugs/" },
+  { name: "Wikily（拠点のアイテム）", url: "https://wikily.gg/rob-run/base-items/banknote-counter-money-workbench-speedup-3" },
+  { name: "GAMES.GG（ヒューズの種類）", url: "https://games.gg/rob-run/guides/rob-run-fuses-red-fuse-all-types-how-to-get-them/" },
+  { name: "GamerBlurb（宝くじ）", url: "https://gamerblurb.com/articles/rob-run-lottery-ticket-how-to-get-it-and-what-its-worth" },
+  { name: "GamesFuze（鍵とカード33種の売値）", url: "https://gamesfuze.com/checklists/rob-run-keys-all-33-keys-and-what-they-open/" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 

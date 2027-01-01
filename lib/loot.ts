@@ -174,26 +174,26 @@ export const SAFE_KEYS: KeyRow[] = [
 ];
 
 export const ROOM_KEYS: KeyRow[] = [
-  { district: "Sunny Beach", place: "銃砲店（西）", opens: "店の中の鍵付き部屋", rarity: "epic" },
+  { district: "Sunny Beach", place: "銃砲店（西）", opens: "店の中の鍵付き部屋", rarity: "epic", price: 2250 },
   { district: "Sunny Beach", place: "装備店（西）", opens: "店の中の鍵付き部屋", rarity: "epic", price: 2100 },
-  { district: "Sunny Beach", place: "薬局", opens: "鍵付き部屋", rarity: "epic" },
-  { district: "Sunny Beach", place: "コンビニ", opens: "鍵付き部屋", rarity: "epic" },
-  { district: "Sunny Beach", place: "Reef Hotel", opens: "ホテルの一室", rarity: "epic" },
-  { district: "Sunny Beach", place: "ストリップクラブ VIP ルーム", opens: "VIP ルーム", rarity: "legendary" },
-  { district: "Downtown", place: "銃砲店（東）", opens: "店の中の鍵付き部屋", rarity: "epic" },
-  { district: "Downtown", place: "装備店（東）", opens: "店の中の鍵付き部屋", rarity: "epic" },
-  { district: "Downtown", place: "薬局", opens: "鍵付き部屋", rarity: "epic" },
-  { district: "Downtown", place: "北東のコンビニ", opens: "鍵付き部屋", rarity: "epic" },
+  { district: "Sunny Beach", place: "薬局", opens: "鍵付き部屋", rarity: "epic", price: 2570 },
+  { district: "Sunny Beach", place: "コンビニ", opens: "鍵付き部屋", rarity: "epic", price: 2880 },
+  { district: "Sunny Beach", place: "Reef Hotel", opens: "ホテルの一室", rarity: "epic", price: 2370 },
+  { district: "Sunny Beach", place: "ストリップクラブ VIP ルーム", opens: "VIP ルーム", rarity: "legendary", price: 2570 },
+  { district: "Downtown", place: "銃砲店（東）", opens: "店の中の鍵付き部屋", rarity: "epic", price: 2650 },
+  { district: "Downtown", place: "装備店（東）", opens: "店の中の鍵付き部屋", rarity: "epic", price: 2250 },
+  { district: "Downtown", place: "薬局", opens: "鍵付き部屋", rarity: "epic", price: 2450 },
+  { district: "Downtown", place: "北東のコンビニ", opens: "鍵付き部屋", rarity: "epic", price: 2350 },
   { district: "Downtown", place: "ガソリンスタンド（左の隠し部屋）", opens: "隠し部屋", rarity: "epic", price: 2700 },
   { district: "Downtown", place: "ガソリンスタンド（右の隠し部屋）", opens: "隠し部屋", rarity: "legendary", price: 5820 },
-  { district: "Loraine Hills", place: "コテージ5号（南）", opens: "1階の部屋", rarity: "epic" },
+  { district: "Loraine Hills", place: "コテージ5号（南）", opens: "1階の部屋", rarity: "epic", price: 2340 },
 ];
 
 export const KEYCARDS: KeyRow[] = [
-  { district: "Sunny Beach", place: "Grand Hotel（北側）", opens: "秘密の倉庫（展示車のところではない）", rarity: "legendary" },
-  { district: "Looty Bay", place: "警察署（中央の島）", opens: "鍵付きの部屋。ドアにカードの表示はない", rarity: "legendary" },
-  { district: "Loraine Hills", place: "コテージ3号（北東）", opens: "地下室（4mほど下）", rarity: "legendary" },
-  { district: "Looty Bay", place: "美術館（中央の島の南）", opens: "1階の金庫室", rarity: "legendary" },
+  { district: "Sunny Beach", place: "Grand Hotel（北側）", opens: "秘密の倉庫（展示車のところではない）", rarity: "legendary", price: 5620 },
+  { district: "Looty Bay", place: "警察署（中央の島）", opens: "鍵付きの部屋。ドアにカードの表示はない", rarity: "legendary", price: 4620 },
+  { district: "Loraine Hills", place: "コテージ3号（北東）", opens: "地下室（4mほど下）", rarity: "legendary", price: 5100 },
+  { district: "Looty Bay", place: "美術館（中央の島の南）", opens: "1階の金庫室", rarity: "legendary", price: 4320 },
 ];
 
 export const ID_CARDS = [

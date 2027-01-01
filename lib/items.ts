@@ -362,6 +362,20 @@ export const ITEMS: ItemRow[] = [
   { name: "Additional Collection", cat: "拠点", rarity: "uncommon", sell: 13600, size: [2, 1], desc: "コレクションテーブルの改造。追加のセットが作れるようになる" },
   { name: "ECU", cat: "車パーツ", rarity: "uncommon", sell: 5600, desc: "車のエンジン制御ユニット。車を強くするためのパーツ" },
   { name: "Settlement Title（区域Lv1）", cat: "特殊", rarity: "uncommon", sell: 80000, desc: "区域レベル1の集落の権利書。売れば8万ドルになる" },
+  { name: "Electronic Fuse（エピック）", cat: "拠点", rarity: "epic", sell: 40000, desc: "紫のヒューズ。1本で家の防御が3上がる" },
+  { name: "Electronic Fuse（レジェンダリー）", cat: "拠点", rarity: "legendary", sell: 100000, desc: "金色のヒューズ。1本で家の防御が5上がる" },
+  { name: "Alarm System（エピック）", cat: "拠点", rarity: "epic", sell: 24000, size: [1, 2], desc: "破られ始めると持ち主だけに知らせる警報装置" },
+  { name: "Barbed Wire", cat: "拠点", rarity: "uncommon", sell: 16000, size: [2, 2], desc: "拠点のまわりに張る有刺鉄線。電気の流れる上位版もある" },
+  { name: "Banknote Counter（レジェンダリー）", cat: "拠点", rarity: "legendary", sell: 60000, size: [2, 2], desc: "洗浄デスクに置く紙幣カウンターの最上位。洗浄が30%速くなる" },
+  { name: "Chemical Reactor（レジェンダリー）", cat: "拠点", rarity: "legendary", sell: 280000, size: [2, 2], desc: "化学ラボの反応炉の最上位。濃縮液を一番速く多く作れる" },
+  { name: "Improved Evaporator", cat: "拠点", rarity: "epic", sell: 40000, size: [2, 2], desc: "冷凍庫に付ける改造。冷やす作業が少し速くなる" },
+  { name: "Lottery Ticket", cat: "特殊", rarity: "uncommon", sell: 40, size: [1, 1], where: "Looty Bay の金庫や戸棚", desc: "使うと当たり券に変わる宝くじ。売る前に必ず使う" },
+  { name: "ID Card（銀行）", cat: "特殊", rarity: "exotic", sell: 8200, where: "Lenny's Motel の怪しいドアで交換", desc: "銀行の奥にある金塊の金庫を開けるカード" },
+  { name: "ID Card（警察署）", cat: "特殊", rarity: "exotic", sell: 7200, where: "Lenny's Motel の怪しいドアで交換", desc: "警察署の地下の武器庫を開けるカード" },
+  { name: "Keycard（グランドホテル）", cat: "特殊", rarity: "legendary", sell: 5620, where: "グランドホテル", desc: "グランドホテルの秘密の倉庫を開けるカード" },
+  { name: "Keycard（コテージ3号）", cat: "特殊", rarity: "legendary", sell: 5100, where: "コテージ3号", desc: "コテージ3号の地下室を開けるカード" },
+  { name: "Keycard（警察署）", cat: "特殊", rarity: "legendary", sell: 4620, where: "警察署", desc: "警察署の鍵付きの部屋を開けるカード" },
+  { name: "Keycard（美術館）", cat: "特殊", rarity: "legendary", sell: 4320, where: "美術館", desc: "美術館の1階の金庫室を開けるカード" },
 ];
 
 // ノトリアティ（悪名）による売値アップ（レベル1〜5）
