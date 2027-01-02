@@ -1,7 +1,7 @@
 // ゲームデータ。ROB RUNは早期アクセス中なので、アップデートで変わったらここを書き換えるだけでOK。
 // 金額は「研究費 + 購入費」（ドル）。不明な項目は 0 にしている。
 
-export const DATA_UPDATED = "2027-01-01";
+export const DATA_UPDATED = "2027-01-02";
 
 export type Item = {
   id: string;
@@ -186,6 +186,8 @@ export const SOURCES = [
   { name: "GAMES.GG（ヒューズの種類）", url: "https://games.gg/rob-run/guides/rob-run-fuses-red-fuse-all-types-how-to-get-them/" },
   { name: "GamerBlurb（宝くじ）", url: "https://gamerblurb.com/articles/rob-run-lottery-ticket-how-to-get-it-and-what-its-worth" },
   { name: "GamesFuze（鍵とカード33種の売値）", url: "https://gamesfuze.com/checklists/rob-run-keys-all-33-keys-and-what-they-open/" },
+  { name: "TPose Gaming（USB Hacking Tool）", url: "https://tposegaming.com/rob-run-usb-hacking-tool/" },
+  { name: "ShowGamer（USB Hacking Tool）", url: "https://showgamer.com/en/guides/7509-usb-vzlomshchik-v-rob-run-kak-poluchit-i-zarabotat-200-000" },
   { name: "Steam", url: "https://store.steampowered.com/app/4262460/" },
 ];
 
